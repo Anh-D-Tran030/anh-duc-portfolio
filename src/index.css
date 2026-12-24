@@ -439,7 +439,7 @@ aside > a { justify-self: start; }
 }
 
 @media (max-width: 860px) {
-  nav [data-section='experience'] { display: none; }
+  nav a[data-section='experience']:not(.btn) { display: none; }
   nav a:not(.btn) { padding: 9px 8px; }
   nav .btn { margin-left: 6px; }
 
@@ -466,7 +466,23 @@ aside > a { justify-self: start; }
 }
 
 @media (max-width: 400px) {
-  nav [data-section='contact'] { display: none; }
+  nav a[data-section='contact']:not(.btn) { display: none; }
+}
+
+@media (max-width: 350px) {
+  .showcase { padding: 16px; }
+  .sources { grid-template-columns: minmax(0, 1.1fr) 20px minmax(0, 1.2fr); }
+  .sources span { padding-inline: 9px; font-size: 13px; }
+  .cited b { font-size: 19px; }
+  .extraction pre { padding: 11px 12px; font-size: 11.5px; }
+  .draft { padding: 18px 20px; }
+  .draft ul { margin: 12px 0 14px; }
+  .address { overflow-wrap: anywhere; }
+}
+
+@media (pointer: coarse) {
+  nav a:not(.btn), nav .btn, .note button { min-height: 44px; }
+  nav a:not(.btn) { display: inline-flex; align-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

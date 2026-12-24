@@ -30,7 +30,9 @@ export function useProjectRoute() {
       const section = location.hash.slice(1)
       if (section === 'home') return scrollTo({ top: 0, behavior: 'instant' })
       const target = section ? document.getElementById(section) : null
-      if (section === 'work' && homeScroll.current)
+      // Return to the card that was opened, unless that was above the work section.
+      const top = target ? target.getBoundingClientRect().top + scrollY : 0
+      if (section === 'work' && homeScroll.current >= top)
         scrollTo({ top: homeScroll.current, behavior: 'instant' })
       else if (target) target.scrollIntoView({ behavior: 'instant' })
       else scrollTo({ top: homeScroll.current, behavior: 'instant' })
@@ -52,7 +54,7 @@ export function useProjectRoute() {
       }
       const moveFocus = () => {
         if (next) document.getElementById('project-title')?.focus({ preventScroll: true })
-        else if (previous && location.hash === '#work')
+        else if (previous && (!location.hash || location.hash === '#work'))
           cardFor(previous)?.focus({ preventScroll: true })
       }
 

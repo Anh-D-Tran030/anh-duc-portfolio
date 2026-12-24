@@ -131,9 +131,11 @@ class Light {
       this.frame = 0
       this.shader = null
       this.setLit(false)
+      this.setStatus({ phase: 'unavailable' })
     })
     this.canvas.addEventListener('webglcontextrestored', () => {
       if (!this.setUp()) return
+      this.fit()
       while (this.network.steps < TRAINING_STEPS) this.network.learn()
       this.finish()
     })

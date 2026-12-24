@@ -37,6 +37,7 @@ export default function Header({ active }: { active: Section }) {
     }
     place()
     const observer = new ResizeObserver(place)
+    if (nav.current) observer.observe(nav.current)
     links.forEach((link) => observer.observe(link))
     return () => observer.disconnect()
   }, [current])

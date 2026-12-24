@@ -53,7 +53,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Evaluation',
-        body: 'I compared routing and gate models on a 30-question set that includes seven deliberately unanswerable questions, tracking MRR, nDCG@10 and faithfulness.',
+        body: 'I built a 30-question set with seven deliberately unanswerable questions. The router I chose sent all 23 answerable questions to the right source, against 21 for a cheaper model. End-to-end evaluation of retrieval and faithfulness is ongoing.',
       },
     ],
     stack: ['FastAPI', 'Qdrant', 'BM25', 'FlashRank', 'SQLAlchemy', 'RAGAS', 'Presidio', 'Prometheus'],
@@ -157,7 +157,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Safeguards',
-        body: 'A rule-based verifier checks each draft for skills and figures that are not in the profile. A state machine holds every application for review, and automatic submission is off by default.',
+        body: 'A rule-based verifier checks each rewritten claim for skills and figures that are not in the profile. If a second attempt also fails, the original wording is restored. A state machine holds every application for review, and automatic submission is off by default.',
       },
       {
         title: 'Status',
@@ -172,11 +172,11 @@ export const projects: Project[] = [
       gate: 3,
       pass: {
         action: 'Claims match the profile',
-        outcome: 'The draft passes and waits for review before it can be submitted.',
+        outcome: 'The draft passes and waits for human review before it can be submitted.',
       },
       stop: {
         action: 'Unsupported claim',
-        outcome: 'The draft contains a claim that is not in the profile, so it does not move forward.',
+        outcome: 'The claim is not in the profile, so it is rejected and the original wording is restored.',
       },
     },
   },

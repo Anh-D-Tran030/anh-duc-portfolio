@@ -93,7 +93,7 @@ const pictures: Record<ProjectId, ReactNode> = {
           Kubernetes
         </li>
       </ul>
-      <p>Kubernetes is not in the profile, so the draft is held.</p>
+      <p>Kubernetes is not in the profile, so that claim is rejected.</p>
     </div>
   ),
   'mlops-loop': (
