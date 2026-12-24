@@ -2,7 +2,7 @@
 
 Personal portfolio site for Anh Duc Tran: UTS Bachelor of Artificial Intelligence student targeting Applied AI, Machine Learning, and Backend Engineering internships in Sydney, and Co-Founder & CTO of Vaylo Technologies.
 
-The home page covers selected work, experience, skills and contact. Each project opens on its own page (`#operational-rag`, for example) with a step diagram of how it works.
+The home page covers selected work, experience, skills and contact. Each project opens on its own page (`#constructiq`, for example) with a step diagram of how it works.
 
 ## Stack
 
@@ -43,3 +43,7 @@ The background is a real classifier: 337 weights, trained in the visitor's brows
 ## Resumes
 
 Resume buttons (header, introduction and contact panel) render only when `src/data/resumes.ts` lists a file. Put the PDF in `public/resume/` and add an entry.
+
+## Demo videos
+
+Put the recording and a poster image in `public/demo/`, then set `demo` on the project in `src/data/projects.ts`.

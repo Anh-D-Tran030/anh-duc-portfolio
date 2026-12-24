@@ -12,15 +12,31 @@ export default function FlowDiagram({ flow }: { flow: Flow }) {
   const rail = useRef<HTMLOListElement>(null)
   const dot = useRef<HTMLSpanElement>(null)
   const [run, setRun] = useState({ count: 0, passes: true })
+  const [started, setStarted] = useState(false)
   const [finished, setFinished] = useState(-1)
   const done = finished === run.count
   const scenario = run.passes || !stop ? pass : stop
   const end = run.passes || gate === undefined ? steps.length - 1 : gate
   const colour = run.passes ? 'var(--ok)' : 'var(--no)'
 
+  // The first run waits until the diagram is on screen.
+  useEffect(() => {
+    if (!rail.current) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setStarted(true)
+        observer.disconnect()
+      },
+      { threshold: 0.3 },
+    )
+    observer.observe(rail.current)
+    return () => observer.disconnect()
+  }, [])
+
   useEffect(() => {
     const marker = dot.current
-    if (!rail.current || !marker) return
+    if (!started || !rail.current || !marker) return
     const items = [...rail.current.children] as HTMLElement[]
     const styles = getComputedStyle(document.documentElement)
     const token = (name: string) => styles.getPropertyValue(name).trim()
@@ -86,7 +102,7 @@ export default function FlowDiagram({ flow }: { flow: Flow }) {
       removeEventListener('resize', onResize)
       animation?.cancel()
     }
-  }, [run, end])
+  }, [started, run, end])
 
   const choices = stop ? [pass, stop] : [pass]
 

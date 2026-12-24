@@ -22,10 +22,4 @@ export const experiences: Experience[] = [
     detail:
       'Weighted average mark 84/100. Coursework in machine learning, deep learning, natural language processing, reinforcement learning and databases.',
   },
-  {
-    id: 'vinschool',
-    title: 'Academic Tutor, Vinschool Central Park',
-    period: '2021 to 2023',
-    detail: 'One-on-one academic support for students in Ho Chi Minh City, adapted to how each student learned best.',
-  },
 ]

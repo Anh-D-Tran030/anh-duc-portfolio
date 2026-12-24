@@ -6,7 +6,7 @@ import Showcase from './Showcase'
 
 export default function ProjectPage({ project }: { project: Project }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-  const { metrics, link } = project
+  const { metrics, link, demo } = project
 
   return (
     <article className="project">
@@ -23,16 +23,16 @@ export default function ProjectPage({ project }: { project: Project }) {
         <Showcase id={project.id} settled transitionName="project-picture" />
       </div>
 
-      <FlowDiagram flow={project.flow} />
-
       <div className="project-body">
         <div className="prose">
-          {project.sections.map(({ title, body }) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <p>{body}</p>
-            </section>
-          ))}
+          <h2>About the project</h2>
+          <p>{project.overview}</p>
+          <h2>My work and results</h2>
+          <ul>
+            {project.points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
         </div>
         <aside>
           <div>
@@ -59,6 +59,16 @@ export default function ProjectPage({ project }: { project: Project }) {
           {link && <a href={link.href}>{link.label}</a>}
         </aside>
       </div>
+
+      {demo && (
+        <figure className="demo">
+          <h2>Demo</h2>
+          <video src={demo.src} poster={demo.poster} controls playsInline preload="none" />
+          <figcaption>{demo.caption}</figcaption>
+        </figure>
+      )}
+
+      <FlowDiagram flow={project.flow} />
 
       <a className="next" href={`#${next.id}`}>
         <span>Next project</span>

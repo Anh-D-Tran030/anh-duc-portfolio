@@ -20,7 +20,7 @@ export interface Flow {
 
 export type ProjectId =
   | 'vaylo'
-  | 'operational-rag'
+  | 'constructiq'
   | 'uniform'
   | 'drone-navigation'
   | 'job-agent'
@@ -31,7 +31,12 @@ export interface Project {
   title: string
   summary: string
   context: string
-  sections: { title: string; body: string }[]
+  /** What the project is and what it is for. */
+  overview: string
+  /** What was built, decided and found, one point per line. */
+  points: string[]
+  /** A recording in public/demo. */
+  demo?: { src: string; poster: string; caption: string }
   stack: string[]
   metrics?: { title: string; items: Metric[]; note: string }
   link?: Link

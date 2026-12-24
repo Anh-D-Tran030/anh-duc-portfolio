@@ -378,9 +378,16 @@ html:not(.lit) .field { background: radial-gradient(closest-side at 62% 44%, col
 
 .project h2 { font-size: 18px; font-weight: 600; font-stretch: 106%; line-height: 1.35; letter-spacing: -0.012em; }
 .project-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px clamp(40px, 7vw, 96px); margin-top: clamp(48px, 6vw, 80px); }
-.prose { display: grid; gap: 32px; align-content: start; }
-.prose h2 { font-size: 22px; }
-.prose p { max-width: 36em; margin-top: 8px; color: var(--body); font-size: 18px; }
+.prose { color: var(--body); font-size: 18px; }
+.prose h2 { color: var(--ink); font-size: 22px; }
+.prose p { max-width: 36em; margin-top: 8px; }
+.prose ul { display: grid; gap: 12px; max-width: 36em; margin-top: 14px; }
+.prose li { position: relative; padding-left: 24px; }
+.prose li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--a); }
+.prose p + h2 { margin-top: 36px; }
+.demo { margin-top: clamp(48px, 6vw, 80px); }
+.demo video { display: block; width: 100%; margin-top: 16px; border-radius: 20px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.demo figcaption { margin-top: 12px; color: var(--soft); }
 aside { display: grid; gap: 28px; align-content: start; }
 aside p { margin-top: 4px; color: var(--body); }
 aside > a { justify-self: start; }
