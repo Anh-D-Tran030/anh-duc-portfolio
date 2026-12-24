@@ -199,6 +199,7 @@ html:not(.lit) .field { background: radial-gradient(closest-side at 62% 44%, col
 .featured-foot p { color: var(--soft); }
 
 .note { grid-column: 2; display: grid; gap: 6px; justify-items: start; align-content: start; min-height: 116px; color: var(--body); font-size: 14px; line-height: 1.5; }
+.note-short { display: none; }
 .note button {
   min-height: 32px;
   padding: 6px 0;
@@ -476,12 +477,71 @@ aside > a { justify-self: start; }
   nav a[data-section='contact']:not(.btn) { display: none; }
 }
 
+/* Phones get a quieter version: one idea per screen, and pictures only on project pages. */
+@media (max-width: 640px) {
+  h1 { font-size: clamp(42px, 13vw, 54px); }
+  h2 { font-size: 30px; }
+  #home > section { padding-top: 72px; }
+  .section-head { margin-bottom: 24px; }
+  .section-head p { display: none; }
+
+  header .btn { display: none; }
+  nav a[data-section='contact']:not(.btn) { display: inline-flex; margin-right: -8px; }
+
+  #hero { gap: 0; align-content: start; grid-template-rows: auto 1fr; min-height: calc(100svh - 80px); padding-block: 28px 0; }
+  .role { margin-bottom: 12px; font-size: 16px; }
+  .pitch { margin-top: 20px; }
+  .actions { gap: 10px; margin-top: 28px; }
+  .actions .btn { flex: 1 1 auto; justify-content: center; padding-inline: 16px; }
+  .quick, .featured, .note-full, .note button, .field canvas:last-child { display: none; }
+  .field { bottom: -40px; height: min(480px, 62svh); }
+  .note { align-self: end; min-height: 0; margin-top: 240px; }
+  .note-short { display: block; color: var(--body); }
+
+  .cards { gap: 14px; }
+  .card { overflow: hidden; padding-bottom: 20px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+  .card .showcase { height: 104px; padding: 0; border-radius: 0; box-shadow: none; }
+  .card .showcase > :not(.crop) { display: none; }
+  .card h3 { margin: 18px 20px 0; font-size: 21px; }
+  .card .summary { margin: 4px 20px 0; }
+  .card > small { display: none; }
+
+  .log li { padding: 20px 0; }
+  .log h3 { font-size: 18px; line-height: 1.35; }
+  .log > li > span, .log p, .tools dd { font-size: 15px; }
+  .tools div { padding: 18px 0 20px; }
+  .tools dt { font-size: 17px; }
+
+  .contact-box { border-radius: 20px; }
+  .contact-card { margin: 88px 0 0; padding: 26px 20px; border-radius: 0; box-shadow: none; }
+  .contact-box .crop { bottom: auto; height: 120px; }
+  .contact-links { gap: 10px 24px; margin-top: 22px; }
+  .contact-links .btn { flex: 1 0 100%; justify-content: center; }
+  .address { display: none; }
+
+  .project { padding-block: 16px 56px; }
+  .project-top { gap: 24px; margin-top: 8px; }
+  .project h1 { margin-bottom: 12px; font-size: 40px; }
+  .lead { font-size: 19px; }
+  .project .showcase { height: 272px; }
+  .extraction { display: grid; place-items: center; height: auto; }
+  .extraction .paper { position: static; width: min(290px, 100%); height: auto; padding: 20px 22px; font-size: 15px; }
+  .extraction pre { display: none; }
+  .project-body { gap: 36px; margin-top: 36px; }
+  .prose { font-size: 16px; }
+  .prose h2 { font-size: 20px; }
+  .prose p + h2 { margin-top: 28px; }
+  aside { gap: 22px; }
+  .rail li { min-height: 44px; padding-bottom: 22px; }
+  .outcome { font-size: 17px; }
+  .next { margin-top: 48px; }
+}
+
 @media (max-width: 350px) {
-  .showcase { padding: 16px; }
+  .project .showcase { height: 320px; padding: 16px; }
   .sources { grid-template-columns: minmax(0, 1.1fr) 20px minmax(0, 1.2fr); }
   .sources span { padding-inline: 9px; font-size: 13px; }
   .cited b { font-size: 19px; }
-  .extraction pre { padding: 11px 12px; font-size: 11.5px; }
   .draft { padding: 18px 20px; }
   .draft ul { margin: 12px 0 14px; }
   .address { overflow-wrap: anywhere; }

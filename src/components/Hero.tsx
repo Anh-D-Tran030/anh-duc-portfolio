@@ -110,7 +110,8 @@ export default function Hero() {
       </a>
 
       <div ref={note} className="note">
-        <p>{text}</p>
+        <p className="note-full">{text}</p>
+        {text && <p className="note-short">Lit by a small neural network, trained in your browser.</p>}
         {text && (
           <button
             type="button"
