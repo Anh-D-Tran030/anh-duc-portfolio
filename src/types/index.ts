@@ -1,38 +1,53 @@
-import type { LucideIcon } from 'lucide-react'
-
-export interface SkillCard {
-  icon: LucideIcon
-  title: string
-  description: string
+export interface Link {
+  label: string
+  href: string
 }
 
-export interface Project {
-  id: string
+export interface Metric {
+  label: string
+  value: number
+  highlight?: boolean
+}
+
+/** A step diagram. `gate` is the step where the two scenarios part ways. */
+export interface Flow {
   title: string
-  description: string
-  tags: string[]
-  featured?: boolean
-  metric?: { value: string; label: string }
-  sections?: { label: string; detail: string }[]
-  status: { label: string; tone: 'done' | 'ongoing' }
-  links: { github?: string; demo?: string }
+  steps: string[]
+  gate?: number
+  pass: { action: string; outcome: string }
+  stop?: { action: string; outcome: string }
+}
+
+export type ProjectId =
+  | 'vaylo'
+  | 'operational-rag'
+  | 'uniform'
+  | 'drone-navigation'
+  | 'job-agent'
+  | 'mlops-loop'
+
+export interface Project {
+  id: ProjectId
+  title: string
+  summary: string
+  context: string
+  sections: { title: string; body: string }[]
+  stack: string[]
+  metrics?: { title: string; items: Metric[]; note: string }
+  link?: Link
+  flow: Flow
 }
 
 export interface SkillGroup {
-  emoji: string
   title: string
-  chips: string[]
+  skills: string[]
 }
 
 export interface Experience {
   id: string
-  company: string
-  role: string
+  title: string
   period: string
-  location: string
-  highlight: boolean
-  bullets: string[]
-  tags: string[]
+  detail: string
 }
 
 export interface Resume {
@@ -40,5 +55,3 @@ export interface Resume {
   href: string
   format: 'PDF' | 'DOCX'
 }
-
-export type { LucideIcon }

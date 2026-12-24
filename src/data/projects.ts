@@ -1,132 +1,212 @@
 import type { Project } from '../types'
 
+const GITHUB = 'https://github.com/Anh-D-Tran030/'
+
 export const projects: Project[] = [
   {
-    id: 'constructiq',
-    title: 'ConstructIQ',
-    description:
-      'Cited question answering across both documents and structured records.',
-    tags: ['FastAPI', 'Qdrant', 'BM25', 'RRF', 'FlashRank', 'Text-to-SQL'],
-    featured: true,
+    id: 'vaylo',
+    title: 'Vaylo',
+    summary: 'An AI assistant for construction teams that checks permissions before it searches',
+    context: 'Co-founder and CTO, team of four',
     sections: [
       {
-        label: 'What I built',
-        detail:
-          'A FastAPI pipeline that combines hybrid retrieval with text-to-SQL and returns cited answers.',
+        title: 'Overview',
+        body: 'Vaylo is a construction management platform for document control, site operations and cost planning. Its assistant answers questions from project documents.',
       },
       {
-        label: 'Key decisions',
-        detail:
-          'Qdrant and BM25 surface semantic and exact matches, then RRF and FlashRank rerank them. Text-to-SQL handles questions that require database facts.',
+        title: 'My contribution',
+        body: 'I lead the technical architecture and co-designed the assistant’s control flow. It confirms project access and document eligibility before retrieval, validates citations before it responds, and writes an audit log. I also prototyped a workflow that flags costs more than 15% off forecast for human review.',
       },
       {
-        label: 'Status',
-        detail: 'Evaluating retrieval quality, SQL correctness, abstention, and latency.',
+        title: 'Status',
+        body: 'The deployed demo runs end to end. The access and citation controls have been tested manually.',
       },
     ],
-    status: { label: 'Evaluation ongoing', tone: 'ongoing' },
-    links: {},
+    stack: ['Next.js', 'Node.js', 'Supabase', 'FastAPI'],
+    flow: {
+      title: 'How the assistant handles a question',
+      steps: ['Question', 'Project access', 'Document eligibility', 'Search', 'Citation check', 'Answer and audit log'],
+      gate: 1,
+      pass: {
+        action: 'Project member',
+        outcome: 'Access confirmed. The assistant searches, checks its citations and responds.',
+      },
+      stop: {
+        action: 'No project access',
+        outcome: 'Access denied. The request stops before any document is searched.',
+      },
+    },
+  },
+  {
+    id: 'operational-rag',
+    title: 'Operational RAG',
+    summary: 'Cited answers from documents and SQL data, and a clear refusal when evidence is missing',
+    context: 'Personal project',
+    sections: [
+      {
+        title: 'Overview',
+        body: 'A question-answering system for venue operations, built around a fictional club. It searches procedures and compliance documents, and queries structured records through text-to-SQL.',
+      },
+      {
+        title: 'Approach',
+        body: 'Keyword and vector search find candidate passages and a reranker orders them. A final check confirms that the evidence supports the answer before it is returned. Personal details are redacted from questions and answers.',
+      },
+      {
+        title: 'Evaluation',
+        body: 'I compared routing and gate models on a 30-question set that includes seven deliberately unanswerable questions, tracking MRR, nDCG@10 and faithfulness.',
+      },
+    ],
+    stack: ['FastAPI', 'Qdrant', 'BM25', 'FlashRank', 'SQLAlchemy', 'RAGAS', 'Presidio', 'Prometheus'],
+    link: { label: 'Code on GitHub', href: `${GITHUB}rag-operational` },
+    flow: {
+      title: 'How a question is answered',
+      steps: ['Question', 'Choose documents or SQL', 'Retrieve and rerank', 'Evidence check', 'Cited answer'],
+      gate: 3,
+      pass: {
+        action: 'Supported question',
+        outcome: 'The evidence supports the answer, so it is returned with its source.',
+      },
+      stop: {
+        action: 'Unsupported question',
+        outcome: 'No supporting evidence was found, so the system declines to answer.',
+      },
+    },
   },
   {
     id: 'uniform',
     title: 'UniForm',
-    description:
-      'A course team project that turns scanned forms into structured, reusable data.',
-    tags: ['PyTorch', 'LayoutLMv3', 'GeoLayoutLM', 'FastAPI', 'PostgreSQL', 'MinIO'],
+    summary: 'Scanned forms matched to a template and converted into structured data',
+    context: 'UTS, team of three',
     sections: [
       {
-        label: 'My part',
-        detail:
-          'Built the FastAPI services and trained and evaluated the template-matching model.',
+        title: 'Overview',
+        body: 'A document-understanding system that recognises a scanned form, extracts its fields and stores the result as structured records. It was shown at the UTS AI Showcase.',
       },
       {
-        label: 'Key decision',
-        detail:
-          'Treated template matching as retrieval, training a projection head on degraded form variants and benchmarking it against BM25 and LayoutLMv3 baselines.',
+        title: 'Key-value extraction',
+        body: 'I aligned OCR output with field labels for 1,026 forms, weighted the classes against an 89% majority class, and fine-tuned LayoutLMv3.',
       },
       {
-        label: 'Status',
-        detail:
-          'Shown at the UTS AI Showcase. Submitted with reproducible training and benchmark scripts in the repository.',
+        title: 'Template matching',
+        body: 'I treated matching as a retrieval problem, trained a projection head on degraded versions of each form, and benchmarked it against BM25 and LayoutLMv3 baselines. I also built the FastAPI services that serve the models.',
       },
     ],
-    status: { label: 'Team project · UTS AI Showcase', tone: 'done' },
-    links: { github: 'https://github.com/Anh-D-Tran030/UniForm' },
+    stack: ['PyTorch', 'LayoutLMv3', 'FastAPI', 'PostgreSQL', 'MinIO'],
+    metrics: {
+      title: 'Key-value extraction, span F1',
+      items: [
+        { label: 'LayoutLMv3, my model', value: 81.04, highlight: true },
+        { label: 'LayoutLMv2, team baseline', value: 77.21 },
+      ],
+      note: 'Measured on a 113-document FUNSD+ split that was also used to select checkpoints.',
+    },
+    link: { label: 'Code on GitHub', href: `${GITHUB}UniForm` },
+    flow: {
+      title: 'How a form is processed',
+      steps: ['Scanned form', 'Template matching', 'OCR alignment', 'Key-value extraction', 'Structured record'],
+      pass: { action: 'Process a form', outcome: 'The fields are ready for another system to use.' },
+    },
+  },
+  {
+    id: 'drone-navigation',
+    title: 'Drone Navigation',
+    summary: 'Autonomous flight from depth images, trained with reinforcement learning',
+    context: 'UTS, team of three',
+    sections: [
+      {
+        title: 'Overview',
+        body: 'We trained Soft Actor-Critic policies to fly simulated courses at three difficulty levels, using depth images and the drone’s state.',
+      },
+      {
+        title: 'Key finding',
+        body: 'Longer training did not mean a better policy. Success on the Medium course fell from 90% at 300,000 transitions to 46% at 500,000, so we selected checkpoints on success rate, collision rate and return.',
+      },
+      {
+        title: 'Result',
+        body: 'In separate 100-episode final tests, the selected checkpoints succeeded in 100% of Easy, 93% of Medium and 94% of Hard runs.',
+      },
+    ],
+    stack: ['PyTorch', 'Stable-Baselines3', 'Soft Actor-Critic'],
+    metrics: {
+      title: 'Success rate in final tests',
+      items: [
+        { label: 'Easy', value: 100, highlight: true },
+        { label: 'Medium', value: 93, highlight: true },
+        { label: 'Hard', value: 94, highlight: true },
+      ],
+      note: '100 episodes per course.',
+    },
+    link: { label: 'Team repository', href: 'https://github.com/Quang0309/AutoPilotDrone' },
+    flow: {
+      title: 'How a checkpoint is selected',
+      steps: ['Depth image and state', 'Policy', 'Checkpoint', 'Evaluation', 'Selected model'],
+      gate: 3,
+      pass: { action: '300k transitions', outcome: '90% success on Medium. The checkpoint is a candidate.' },
+      stop: { action: '500k transitions', outcome: '46% success on Medium. The checkpoint is rejected.' },
+    },
   },
   {
     id: 'job-agent',
     title: 'Job Agent',
-    description:
-      'A job-search pipeline that finds, scores, and prepares applications while keeping submission human-controlled.',
-    tags: ['Python', 'Playwright', 'OpenRouter', 'Streamlit', 'State Machine', 'pytest'],
+    summary: 'A job application pipeline that keeps a person in charge of every submission',
+    context: 'Personal project, in development',
     sections: [
       {
-        label: 'What I built',
-        detail:
-          'A five-stage pipeline that finds roles, scores fit, tailors documents, fills forms, and tracks applications in Streamlit.',
+        title: 'Overview',
+        body: 'The pipeline searches several job boards, removes duplicates, scores each role against a profile and drafts tailored documents.',
       },
       {
-        label: 'Key decisions',
-        detail:
-          'Review is the default. Auto-submit unlocks only after five confirmed runs, and uncertain outcomes require manual review. Each job portal has an isolated, tested handler.',
+        title: 'Safeguards',
+        body: 'A rule-based verifier checks each draft for skills and figures that are not in the profile. A state machine holds every application for review, and automatic submission is off by default.',
       },
       {
-        label: 'Status',
-        detail:
-          'In development for SEEK, Greenhouse, Lever, and Workday. LinkedIn is discovery only.',
+        title: 'Status',
+        body: 'In development, with form handlers for SEEK, Greenhouse, Lever and Workday.',
       },
     ],
-    status: { label: 'In development', tone: 'ongoing' },
-    links: {},
+    stack: ['Python', 'Playwright', 'SQLite', 'Streamlit', 'Docker', 'pytest'],
+    link: { label: 'Code on GitHub', href: `${GITHUB}Job-agent-plan` },
+    flow: {
+      title: 'How an application is prepared',
+      steps: ['Find roles', 'Remove duplicates', 'Draft documents', 'Verify claims', 'Human review', 'Submit'],
+      gate: 3,
+      pass: {
+        action: 'Claims match the profile',
+        outcome: 'The draft passes and waits for review before it can be submitted.',
+      },
+      stop: {
+        action: 'Unsupported claim',
+        outcome: 'The draft contains a claim that is not in the profile, so it does not move forward.',
+      },
+    },
   },
   {
     id: 'mlops-loop',
-    title: 'mlops-loop',
-    description:
-      'A production-minded retail forecasting system with model serving, drift monitoring, and evaluation gates in CI.',
-    tags: [
-      'LightGBM',
-      'FastAPI',
-      'Pydantic v2',
-      'Evidently AI',
-      'Prometheus',
-      'Grafana',
-      'DeBERTa NLI',
-      'RAGAS',
-      'Docker',
-      'GitHub Actions',
-      'GHCR',
-    ],
-    metric: { value: '<5%', label: 'MAPE across 50 stores' },
+    title: 'MLOps Loop',
+    summary: 'Forecast serving, drift monitoring and a release gate in one deployable stack',
+    context: 'Personal project',
     sections: [
       {
-        label: 'What I built',
-        detail:
-          'Trained LightGBM on 500K+ retail records and served it with FastAPI. Evidently, Prometheus, and Grafana track drift; GitHub Actions blocks releases that fail RAG quality checks.',
+        title: 'Overview',
+        body: 'A LightGBM model forecasts retail sales from a public Kaggle dataset, served through a typed FastAPI service with validated inputs.',
       },
       {
-        label: 'Key decisions',
-        detail:
-          'LightGBM beat the LSTM on training time with no accuracy loss. PSI made drift alerts easier to interpret and defend than KL divergence.',
+        title: 'Monitoring',
+        body: 'Evidently measures how far incoming data has drifted from the training data. Prometheus collects the metrics and Grafana displays them.',
       },
       {
-        label: 'Result',
-        detail:
-          'Under 5% MAPE across 50 stores. One command starts the stack; CI tests and publishes versioned images to GHCR.',
+        title: 'Release gate',
+        body: 'GitHub Actions runs linting and tests, then scores a fixed set of AI-generated answers. A score below 0.7 stops the release.',
       },
     ],
-    status: { label: 'Working demo', tone: 'done' },
-    links: { github: 'https://github.com/Anh-D-Tran030/MLOps-Loop-Portfolio' },
+    stack: ['LightGBM', 'FastAPI', 'Evidently', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions'],
+    link: { label: 'Code on GitHub', href: `${GITHUB}MLOps-Loop-Portfolio` },
+    flow: {
+      title: 'How a release is approved',
+      steps: ['Push', 'Lint', 'Tests', 'Quality score', 'Publish image'],
+      gate: 3,
+      pass: { action: 'Score 0.7 or higher', outcome: 'All checks pass. A tagged release can publish its image.' },
+      stop: { action: 'Score below 0.7', outcome: 'The quality gate fails and nothing is published.' },
+    },
   },
 ]
-
-export const infraTags = new Set([
-  'Docker',
-  'Docker Compose',
-  'GitHub Actions',
-  'GHCR',
-  'Prometheus',
-  'Grafana',
-  'MLflow',
-  'pytest',
-])

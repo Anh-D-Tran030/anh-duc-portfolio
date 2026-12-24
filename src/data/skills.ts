@@ -2,23 +2,19 @@ import type { SkillGroup } from '../types'
 
 export const skillGroups: SkillGroup[] = [
   {
-    emoji: '🔍',
-    title: 'Applied AI & Retrieval',
-    chips: ['RAG pipelines', 'Qdrant', 'Hybrid search (BM25, RRF)', 'FlashRank', 'Text-to-SQL', 'RAGAS', 'DeBERTa NLI', 'n8n (currently learning)'],
+    title: 'Machine learning',
+    skills: ['PyTorch', 'Hugging Face Transformers', 'scikit-learn', 'LightGBM', 'Stable-Baselines3'],
   },
   {
-    emoji: '🧠',
-    title: 'Machine Learning',
-    chips: ['Python', 'PyTorch', 'Scikit-learn', 'LightGBM', 'LayoutLMv3', 'Sentence Transformers'],
+    title: 'Retrieval and evaluation',
+    skills: ['Qdrant', 'BM25', 'FlashRank', 'text-to-SQL', 'RAGAS', 'DeepEval'],
   },
   {
-    emoji: '🛠️',
-    title: 'Backend & APIs',
-    chips: ['FastAPI', 'Pydantic v2', 'REST APIs', 'SQL', 'Node.js', 'Supabase', 'pytest'],
+    title: 'Backend and data',
+    skills: ['Python', 'SQL', 'FastAPI', 'Pydantic', 'Node.js', 'PostgreSQL', 'Supabase', 'SQLAlchemy'],
   },
   {
-    emoji: '⚙️',
-    title: 'MLOps & Delivery',
-    chips: ['Docker', 'GitHub Actions', 'GHCR', 'MLflow', 'Evidently AI', 'Prometheus', 'Grafana'],
+    title: 'Delivery and testing',
+    skills: ['Docker', 'GitHub Actions', 'MLflow', 'Prometheus', 'Grafana', 'pytest', 'Playwright', 'Linux'],
   },
 ]

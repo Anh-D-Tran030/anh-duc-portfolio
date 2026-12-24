@@ -1,8 +1,8 @@
 import type { Resume } from '../types'
 
-// The Download Resume buttons in Hero and Contact render only when this list is non-empty,
-// so no dead link ships. To publish: add the latest PDF at
+// Resume buttons appear in the header, the introduction and the contact panel only when
+// this list has an entry, so no dead link ships. To publish one, add the PDF at
 //   public/resume/Anh_Duc_Tran_Resume.pdf
-// then replace the empty list below with:
-//   [{ label: 'Download Resume', href: '/resume/Anh_Duc_Tran_Resume.pdf', format: 'PDF' }]
+// and replace the empty list with:
+//   [{ label: 'Download resume', href: '/resume/Anh_Duc_Tran_Resume.pdf', format: 'PDF' }]
 export const resumes: Resume[] = []

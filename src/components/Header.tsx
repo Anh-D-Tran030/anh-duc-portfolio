@@ -1,0 +1,76 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { resumes } from '../data/resumes'
+import { site } from '../data/site'
+import type { Section } from '../hooks/useActiveSection'
+
+const LINKS = [
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'contact', label: 'Contact' },
+] as const
+
+export default function Header({ active }: { active: Section }) {
+  const top = useRef<HTMLDivElement>(null)
+  const nav = useRef<HTMLElement>(null)
+  const marker = useRef<HTMLSpanElement>(null)
+  const [raised, setRaised] = useState(false)
+  const current = active === 'tools' ? 'experience' : active
+  const resume = resumes[0]
+
+  useEffect(() => {
+    if (!top.current) return
+    const observer = new IntersectionObserver(([entry]) => setRaised(!entry.isIntersecting))
+    observer.observe(top.current)
+    return () => observer.disconnect()
+  }, [])
+
+  // One marker slides to the section being read. It is 100px wide and scaled to fit.
+  useLayoutEffect(() => {
+    const links = nav.current?.querySelectorAll<HTMLElement>('[data-section]')
+    if (!links) return
+    const place = () => {
+      const link = [...links].find((l) => l.dataset.section === current && l.offsetWidth)
+      if (!marker.current) return
+      marker.current.style.opacity = link ? '1' : '0'
+      if (link)
+        marker.current.style.transform = `translateX(${link.offsetLeft}px) scaleX(${link.offsetWidth / 100})`
+    }
+    place()
+    const observer = new ResizeObserver(place)
+    links.forEach((link) => observer.observe(link))
+    return () => observer.disconnect()
+  }, [current])
+
+  return (
+    <>
+      <div ref={top} className="page-top" />
+      <header className={raised ? 'raised' : undefined}>
+        <nav ref={nav} className="wrap" aria-label="Main">
+          <span ref={marker} className="marker" />
+          <a className="me" href="#home">
+            {site.name}
+          </a>
+          {LINKS.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              data-section={id}
+              aria-current={current === id ? 'true' : undefined}
+            >
+              {label}
+            </a>
+          ))}
+          {resume ? (
+            <a className="btn" href={resume.href} download>
+              Resume
+            </a>
+          ) : (
+            <a className="btn" href={`mailto:${site.email}`}>
+              Email me
+            </a>
+          )}
+        </nav>
+      </header>
+    </>
+  )
+}

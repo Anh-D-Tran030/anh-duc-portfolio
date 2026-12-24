@@ -1,26 +1,41 @@
-import { MotionConfig } from 'framer-motion'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import Projects from './components/Projects'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
+import { useEffect } from 'react'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
+import Experience from './components/Experience'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import ProjectPage from './components/ProjectPage'
+import Skills from './components/Skills'
+import Work from './components/Work'
+import { projects } from './data/projects'
+import { site } from './data/site'
+import { useActiveSection } from './hooks/useActiveSection'
+import { useProjectRoute } from './hooks/useProjectRoute'
+
+const HOME_TITLE = document.title
 
 export default function App() {
+  const { open, travelling, rememberScroll } = useProjectRoute()
+  const section = useActiveSection()
+  const project = projects.find(({ id }) => id === open)
+
+  useEffect(() => {
+    document.title = project ? `${project.title} | ${site.name}` : HOME_TITLE
+  }, [project])
+
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-bg">
-        <Nav />
-        <main id="main">
+    <>
+      <Header active={project ? 'work' : section} />
+      <main className="wrap">
+        {/* The home page stays mounted, so its scroll position and trained light survive. */}
+        <div id="home" hidden={!!project} onClickCapture={rememberScroll}>
           <Hero />
-          <Projects />
-          <Skills />
+          <Work travelling={travelling} />
           <Experience />
+          <Skills />
           <Contact />
-        </main>
-        <Footer />
-      </div>
-    </MotionConfig>
+        </div>
+        {project && <ProjectPage key={project.id} project={project} />}
+      </main>
+    </>
   )
 }
