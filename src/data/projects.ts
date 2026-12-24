@@ -33,12 +33,12 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'constructiq',
-    title: 'ConstructIQ',
+    id: 'operational-rag',
+    title: 'Operational RAG',
     summary: 'Cited answers from documents and SQL data, and a clear refusal when evidence is missing',
     context: 'Personal project',
     overview:
-      'ConstructIQ answers operational questions from procedures, compliance documents and structured records. The public version runs on sample data from a fictional venue.',
+      'Operational RAG answers operational questions from procedures, compliance documents and structured records. The public version runs on sample data from a fictional venue.',
     points: [
       'Combined keyword and vector search with a reranker, and added text-to-SQL for structured records.',
       'Built an evidence check that declines to answer when the sources do not support a response.',

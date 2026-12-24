@@ -20,7 +20,7 @@ export interface Flow {
 
 export type ProjectId =
   | 'vaylo'
-  | 'constructiq'
+  | 'operational-rag'
   | 'uniform'
   | 'drone-navigation'
   | 'job-agent'

@@ -27,7 +27,7 @@ const pictures: Record<ProjectId, ReactNode> = {
       ))}
     </div>
   ),
-  constructiq: (
+  'operational-rag': (
     <div className="sources">
       <div>
         {['Procedures', 'Compliance', 'Shift data'].map((source) => (

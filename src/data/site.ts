@@ -12,7 +12,7 @@ export const site = {
 
 /** Two items from the project’s own evaluation set, with their expected answers. */
 export const featured = {
-  project: 'constructiq',
+  project: 'operational-rag',
   caption: 'Expected answers from its 30-question evaluation set',
   examples: [
     {
