@@ -34,7 +34,7 @@ src/
   index.css      design tokens and styles
 ```
 
-Content is data-driven: edit the files in `src/data/` to update it without touching the components. A new project also needs a picture in `components/Showcase.tsx` and a crop in `light/crops.ts`.
+Content is data-driven: edit the files in `src/data/` to update it without touching the components. A new project also needs a picture in `components/Showcase.tsx`, a phone banner in `components/Banner.tsx` and a crop in `light/crops.ts`.
 
 ## The light
 

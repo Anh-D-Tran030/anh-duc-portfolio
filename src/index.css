@@ -336,12 +336,14 @@ html:not(.lit) .field { background: radial-gradient(closest-side at 62% 44%, col
 .pipeline .skip { color: var(--soft); }
 .pipeline .skip i { background: none; box-shadow: inset 0 0 0 1.5px var(--soft); }
 
+.showcase > .banner { display: none; }
+
 /* Each picture's starting pose, before it has been seen. */
 @media (prefers-reduced-motion: no-preference) {
   .showcase:not(.seen) :is(.checks, .pipeline) i { transform: scale(0.5); opacity: 0; }
   .showcase:not(.seen) .sources path { stroke-dashoffset: 1; }
   .showcase:not(.seen) .paper b::before { transform: scale(0.94); opacity: 0; }
-  .showcase:not(.seen) pre { transform: translateY(24px); opacity: 0; }
+  .showcase:not(.seen) .extraction pre { transform: translateY(24px); opacity: 0; }
   .showcase:not(.seen) .columns > div { transform: translateY(60%); }
   .showcase:not(.seen) .draft li { transform: translateY(8px); opacity: 0; }
 }
@@ -500,8 +502,34 @@ aside > a { justify-self: start; }
 
   .cards { gap: 14px; }
   .card { overflow: hidden; padding-bottom: 20px; border-radius: 18px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
-  .card .showcase { height: 104px; padding: 0; border-radius: 0; box-shadow: none; }
-  .card .showcase > :not(.crop) { display: none; }
+  .card .showcase { place-items: stretch; height: 132px; padding: 0; border-radius: 0; box-shadow: none; }
+  .card .showcase > :not(.crop, .banner) { display: none; }
+  .showcase > .drawing, .showcase > .course { display: block; width: 100%; height: 132px; fill: none; stroke: #f3f4f8b3; stroke-width: 1; }
+  .drawing .wall { stroke: var(--ink); stroke-width: 3.5; }
+  .drawing text { fill: var(--ink); stroke: none; font-size: 12px; }
+  .course .straight { stroke-dasharray: 2 6; }
+  .course .flown { stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+  .course circle { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+  .course .ring { fill: none; }
+  .course .end { fill: var(--ink); }
+
+  .showcase > .roster { display: table; width: calc(100% + 24px); margin: 18px 0 0 20px; border-collapse: collapse; background: var(--paper); color: var(--paper-ink); font-size: 13px; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
+  .roster :is(th, td) { height: 29px; padding: 0 12px; border: 1px solid #d5d9e2; }
+  .roster th { background: #eceef3; color: var(--paper-soft); font-weight: 560; }
+  .roster .short { background: #ffe3d9; font-weight: 600; }
+
+  .showcase > .scan { display: grid; gap: 7px; align-content: start; width: 88%; height: 170px; margin: 16px 0 0 24px; padding: 14px 20px; background: #f1efe9; color: #55524b; font-size: 14px; transform: rotate(-2.2deg); }
+  .scan strong { color: var(--paper-ink); font-size: 15px; font-weight: 620; }
+  .scan span { display: grid; grid-template-columns: 92px 1fr; border-bottom: 1px solid #bdb9ae; }
+  .scan b { justify-self: start; padding: 0 6px; background: #2c62ff2e; color: var(--paper-ink); font-weight: 560; }
+
+  .showcase > .letter { display: block; height: 170px; margin: 18px 20px 0 44px; padding: 18px 20px; background: var(--paper); color: var(--paper-ink); font-size: 15px; line-height: 1.65; }
+  .letter span { position: relative; white-space: nowrap; }
+  .letter svg { position: absolute; left: -4%; top: 10%; width: 108%; height: 90%; overflow: visible; fill: none; stroke: #d2401c; stroke-width: 2.5; stroke-linecap: round; }
+  .letter path { vector-effect: non-scaling-stroke; }
+
+  .showcase > .workflow { display: block; height: 132px; margin-left: 28px; padding: 9px 0 0 6px; background: #0b0e17; color: var(--soft); font: 400 clamp(10px, 3.05vw, 12.5px)/20px ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .workflow mark { display: inline-block; width: 100%; background: #ff6a3c33; color: var(--ink); }
   .card h3 { margin: 18px 20px 0; font-size: 21px; }
   .card .summary { margin: 4px 20px 0; }
   .card > small { display: none; }

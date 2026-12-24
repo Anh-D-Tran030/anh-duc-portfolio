@@ -15,7 +15,7 @@ export default function Work({ travelling }: { travelling: ProjectId | null }) {
           return (
             <li key={id}>
               <a className="card" href={`#${id}`} data-project={id}>
-                <Showcase id={id} transitionName={travels ? 'project-picture' : undefined} />
+                <Showcase id={id} banner transitionName={travels ? 'project-picture' : undefined} />
                 <h3 style={travels ? { viewTransitionName: 'project-title', width: 'fit-content' } : undefined}>
                   {title}
                 </h3>

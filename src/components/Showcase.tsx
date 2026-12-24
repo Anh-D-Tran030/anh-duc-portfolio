@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { projectCrops } from '../light/crops'
 import LitCanvas from '../light/LitCanvas'
 import type { ProjectId } from '../types'
+import Banner from './Banner'
 
 /** Position in a staggered sequence, read by the CSS. */
 const order = (i: number) => ({ '--i': i }) as CSSProperties
@@ -118,11 +119,13 @@ interface Props {
   id: ProjectId
   /** Skips the entrance, for a picture that has already been seen. */
   settled?: boolean
+  /** Adds the strip that replaces the picture on phones. */
+  banner?: boolean
   transitionName?: string
 }
 
 /** A project's picture. Its entrance plays once, when it is first in view. */
-export default function Showcase({ id, settled = false, transitionName }: Props) {
+export default function Showcase({ id, settled = false, banner = false, transitionName }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const [seen, setSeen] = useState(settled)
 
@@ -147,6 +150,7 @@ export default function Showcase({ id, settled = false, transitionName }: Props)
     >
       <LitCanvas view={projectCrops[id]} width={720} height={400} />
       {pictures[id]}
+      {banner && <Banner id={id} />}
     </div>
   )
 }
