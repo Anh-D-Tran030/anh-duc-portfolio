@@ -4,7 +4,7 @@ import { site } from '../data/site'
 import type { Section } from '../hooks/useActiveSection'
 
 /** Sections that light up another section's link. */
-const PARENT: Partial<Record<Section, Section>> = { vaylo: 'work', more: 'work', tools: 'experience' }
+const PARENT: Partial<Record<Section, Section>> = { vaylo: 'work', more: 'about', tools: 'experience' }
 
 const LINKS = [
   { id: 'work', label: 'Work' },

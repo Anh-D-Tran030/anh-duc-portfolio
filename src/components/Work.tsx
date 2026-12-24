@@ -7,7 +7,7 @@ export default function Work({ travelling }: { travelling: ProjectId | null }) {
     <section id="work">
       <div className="section-head">
         <h2>Featured work</h2>
-        <p>Three projects in document and data search, reinforcement learning, and document AI.</p>
+        <p>Three projects, from preparing data and training models to testing them inside an application.</p>
       </div>
       <ul className="features">
         {projects.map(({ id, title, story, summary }) => (

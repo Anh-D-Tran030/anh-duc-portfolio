@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { projects } from '../data/projects'
 import type { ProjectId } from '../types'
@@ -10,15 +10,18 @@ const cardFor = (id: ProjectId) =>
   document.querySelector<HTMLElement>(`[data-project="${id}"]`)
 
 /**
- * Hash routing between the home page and the project pages. The picture of a project
- * travels between its card and its page with the View Transitions API. Keyboard
+ * Hash routing between the home page and the project pages. The figure of a project
+ * travels between its card and its page with the View Transitions API, as long as it is on
+ * screen at the start. Any other change of page is a cross-fade. Keyboard
  * navigation and reduced motion switch pages at once.
  */
 export function useProjectRoute() {
   const [open, setOpen] = useState(projectInHash)
-  /** The card that shares its picture with a project page, during a transition. */
+  /** The project whose card and page share a figure, during a transition. */
   const [travelling, setTravelling] = useState<ProjectId | null>(null)
   const homeScroll = useRef(0)
+  /** The project whose card was clicked last, if the click was on a card. */
+  const openedCard = useRef<string | undefined>(undefined)
 
   useEffect(() => {
     let current = projectInHash()
@@ -26,15 +29,15 @@ export function useProjectRoute() {
     const onKey = () => (usedKeyboard = true)
     const onPointer = () => (usedKeyboard = false)
 
-    const showSection = () => {
+    const showSection = (previous?: ProjectId | null) => {
       const section = location.hash.slice(1)
       if (section === 'home') return scrollTo({ top: 0, behavior: 'instant' })
       const target = section ? document.getElementById(section) : null
-      // Return to the card that was opened, unless that was above the work section.
-      const top = target ? target.getBoundingClientRect().top + scrollY : 0
-      if (section === 'work' && homeScroll.current >= top)
-        scrollTo({ top: homeScroll.current, behavior: 'instant' })
-      else if (target) target.scrollIntoView({ behavior: 'instant' })
+      // Leaving a project for the work section returns to that project's card.
+      if (section === 'work' && previous) {
+        if (openedCard.current === previous) scrollTo({ top: homeScroll.current, behavior: 'instant' })
+        else cardFor(previous)?.scrollIntoView({ behavior: 'instant', block: 'center' })
+      } else if (target) target.scrollIntoView({ behavior: 'instant' })
       else scrollTo({ top: homeScroll.current, behavior: 'instant' })
     }
 
@@ -45,30 +48,26 @@ export function useProjectRoute() {
       current = next
 
       const swap = () => {
-        flushSync(() => {
-          setOpen(next)
-          setTravelling(next ? null : previous)
-        })
+        flushSync(() => setOpen(next))
         if (next) scrollTo({ top: 0, behavior: 'instant' })
-        else showSection()
+        else showSection(previous)
       }
       const moveFocus = () => {
         if (next) document.getElementById('project-title')?.focus({ preventScroll: true })
-        else if (previous && (!location.hash || location.hash === '#work'))
+        else if (previous && (location.hash === '#work' || (!location.hash && openedCard.current === previous)))
           cardFor(previous)?.focus({ preventScroll: true })
       }
 
       const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!document.startViewTransition || calm || usedKeyboard) {
         swap()
-        flushSync(() => setTravelling(null))
         return moveFocus()
       }
 
-      if (next && !previous) {
-        const top = cardFor(next)?.getBoundingClientRect().top ?? Infinity
-        if (top < innerHeight) flushSync(() => setTravelling(next))
-      }
+      const figure = !previous ? cardFor(next!) : next ? null : document.querySelector('.main-figure')
+      const box = figure?.getBoundingClientRect()
+      const onScreen = !!box && box.top < innerHeight && box.bottom > 0
+      flushSync(() => setTravelling(onScreen ? (next ?? previous) : null))
       const transition = document.startViewTransition(swap)
       transition.updateCallbackDone.then(moveFocus)
       transition.finished.finally(() => {
@@ -87,7 +86,8 @@ export function useProjectRoute() {
     }
   }, [])
 
-  const rememberScroll = () => {
+  const rememberScroll = (event: MouseEvent) => {
+    openedCard.current = (event.target as Element).closest<HTMLElement>('[data-project]')?.dataset.project
     homeScroll.current = scrollY
   }
 

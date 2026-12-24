@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { checkpoints, coverage, SELECTED, tokens } from '../data/evidence'
 import type { ProjectId } from '../types'
 
@@ -13,7 +13,7 @@ function Coverage() {
   const total = coverage.answered + coverage.refused
   return (
     <div className="coverage">
-      <p>A test case with {total} answerable questions</p>
+      <p>A deliberately bad test run: {total} answerable questions</p>
       <div className="questions">
         {Array.from({ length: total }, (_, i) => (
           <i key={i} className={i < coverage.answered ? 'answered' : undefined} />
@@ -38,7 +38,7 @@ function Coverage() {
         <div>
           <dt>Questions answered</dt>
           <dd>{Math.round((coverage.answered / total) * 100)}%</dd>
-          <dd>Not checked</dd>
+          <dd>Not required</dd>
         </div>
       </dl>
     </div>
@@ -48,6 +48,11 @@ function Coverage() {
 function Checkpoints({ interactive }: { interactive: boolean }) {
   const [at, setAt] = useState<number | null>(null)
   const point = at === null ? null : checkpoints[at]
+  const read = (event: PointerEvent<HTMLElement>) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    const nearest = Math.round(((event.clientX - box.left) / box.width) * (checkpoints.length - 1))
+    setAt(Math.max(0, Math.min(checkpoints.length - 1, nearest)))
+  }
   return (
     <div className="chart">
       <ul className="key">
@@ -62,20 +67,13 @@ function Checkpoints({ interactive }: { interactive: boolean }) {
       </ul>
       <div
         className="plot"
-        onPointerMove={
-          interactive
-            ? (event) => {
-                const box = event.currentTarget.getBoundingClientRect()
-                const share = (event.clientX - box.left) / box.width
-                setAt(Math.max(0, Math.min(checkpoints.length - 1, Math.round(share * (checkpoints.length - 1)))))
-              }
-            : undefined
-        }
-        onPointerLeave={interactive ? () => setAt(null) : undefined}
+        onPointerMove={interactive ? read : undefined}
+        onPointerDown={interactive ? read : undefined}
+        onPointerLeave={interactive ? (event) => event.pointerType === 'mouse' && setAt(null) : undefined}
       >
         {[0, 50, 100].map((percent) => (
           <span key={percent} className="grid-line" style={{ top: `${100 - percent}%` }}>
-            {percent}%
+            <em>{percent}%</em>
           </span>
         ))}
         <span className="chosen" style={{ left: `${((point?.steps ?? SELECTED) / LAST.steps) * 100}%` }} />
@@ -117,6 +115,29 @@ function Checkpoints({ interactive }: { interactive: boolean }) {
   )
 }
 
+/** The chart's numbers for screen readers. */
+const CheckpointTable = () => (
+  <table className="unseen">
+    <caption>Medium checkpoints</caption>
+    <thead>
+      <tr>
+        <th scope="col">Training steps</th>
+        <th scope="col">Success</th>
+        <th scope="col">Collision</th>
+      </tr>
+    </thead>
+    <tbody>
+      {checkpoints.map((c) => (
+        <tr key={c.steps}>
+          <th scope="row">{steps(c.steps)}</th>
+          <td>{c.success}%</td>
+          <td>{c.collision}%</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)
+
 /** Marks in reading order, with each field name followed by its value. */
 const marks = (() => {
   const total = tokens.none + tokens.name + tokens.value
@@ -132,7 +153,7 @@ const marks = (() => {
 function Tokens() {
   return (
     <div className="tokens">
-      <p>What the training forms are made of</p>
+      <p>How the training tokens were labelled</p>
       <div className="marks">
         {marks.map((kind, i) => (
           <i key={i} className={kind} />
@@ -141,7 +162,7 @@ function Tokens() {
       <ul className="key">
         <li>
           <i className="none" />
-          89% in no field
+          89% no label
         </li>
         <li>
           <i className="name" />
@@ -167,12 +188,12 @@ const figures: Record<ProjectId, { label: string; draw: (interactive: boolean) =
     label:
       'Line chart of success and collision rate on Medium. Success peaks at 90% at 300,000 steps and falls to 46% at 500,000, where collisions reach 42%.',
     draw: (interactive) => <Checkpoints interactive={interactive} />,
-    caption: 'The second Medium run, tested on the same 50 simulated episodes at every checkpoint.',
+    caption: 'The second Medium run, tested on the same 50 simulated flights at every checkpoint.',
   },
   uniform: {
-    label: 'Of the tokens in the training forms, 89% are in no field, 6% are field names and 5% are values.',
+    label: 'Of the training tokens, 89% have no field label, 6% are labelled as field names and 5% as values.',
     draw: () => <Tokens />,
-    caption: '200 marks in the same proportions as the 155,046 labelled training tokens.',
+    caption: '200 marks in the same proportions as the 155,046 training tokens.',
   },
 }
 
@@ -216,6 +237,7 @@ export default function Evidence({ id, full = false, transitionName }: Props) {
     <figure className="main-figure">
       {picture}
       <figcaption>{caption}</figcaption>
+      {id === 'drone-navigation' && <CheckpointTable />}
     </figure>
   )
 }

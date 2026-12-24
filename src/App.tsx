@@ -40,7 +40,7 @@ export default function App() {
           <Skills />
           <Contact />
         </div>
-        {project && <ProjectPage key={project.id} project={project} />}
+        {project && <ProjectPage key={project.id} project={project} travelling={travelling === project.id} />}
       </main>
     </>
   )

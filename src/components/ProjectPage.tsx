@@ -31,7 +31,7 @@ function DemoVideo({ src, poster, width, height, caption }: Demo) {
   )
 }
 
-export default function ProjectPage({ project }: { project: Project }) {
+export default function ProjectPage({ project, travelling }: { project: Project; travelling: boolean }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   const { id, title, story, summary, facts, link, sections, standing } = project
 
@@ -48,7 +48,7 @@ export default function ProjectPage({ project }: { project: Project }) {
           <p className="story">{story}</p>
           <p className="lead">{summary}</p>
         </div>
-        <Evidence id={id} full transitionName="project-picture" />
+        <Evidence id={id} full transitionName={travelling ? 'project-picture' : undefined} />
       </div>
 
       <dl className="facts">

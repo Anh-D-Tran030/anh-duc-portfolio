@@ -22,7 +22,7 @@ export const SELECTED = 300
 export const coverage = { answered: 1, refused: 22 }
 
 /**
- * UniForm's training tokens: 138,479 outside any field, 8,811 in field names and 7,756 in
- * values. The figure draws 200 marks in those proportions.
+ * UniForm's training tokens: 138,479 with no field label, 8,811 labelled as field
+ * names and 7,756 as values. The figure draws 200 marks in those proportions.
  */
 export const tokens = { none: 179, name: 11, value: 10 }

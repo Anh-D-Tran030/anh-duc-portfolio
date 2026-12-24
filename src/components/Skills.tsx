@@ -20,17 +20,21 @@ export default function Skills() {
               <th scope="row">{area}</th>
               <td>{work}</td>
               <td>
-                {shown.map(({ label, href }) => (
-                  <a key={href} href={href}>
-                    {label}
-                  </a>
-                ))}
+                <div>
+                  {shown.map(({ label, href }) => (
+                    <a key={href} href={href}>
+                      {label}
+                    </a>
+                  ))}
+                </div>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="toolbox">Tools I’ve used in these projects: {tools}.</p>
+      <div className="toolbox">
+        <p>Tools I’ve used in these projects: {tools}.</p>
+      </div>
     </section>
   )
 }
