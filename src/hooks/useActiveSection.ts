@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const SECTIONS = ['hero', 'work', 'experience', 'tools', 'contact'] as const
+const SECTIONS = ['hero', 'work', 'vaylo', 'about', 'more', 'experience', 'tools', 'contact'] as const
 export type Section = (typeof SECTIONS)[number]
 
 /** The section that crosses the middle of the screen. */

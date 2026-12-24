@@ -1,7 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore, type PointerEvent } from 'react'
-import { projects } from '../data/projects'
 import { resumes } from '../data/resumes'
-import { featured, site } from '../data/site'
+import { site } from '../data/site'
 import { light, SURE, type Status } from '../light/light'
 import { POINTS } from '../light/network'
 
@@ -22,7 +21,6 @@ export default function Hero() {
   const tip = useRef<HTMLDivElement>(null)
   const status = useSyncExternalStore(light.subscribe, light.getStatus)
   const text = describe(status)
-  const project = projects.find(({ id }) => id === featured.project)
   const resume = resumes[0]
 
   useEffect(() => {
@@ -70,8 +68,8 @@ export default function Hero() {
       <div className="copy">
         <p className="role">{site.role}</p>
         <h1>{site.name}</h1>
-        <p className="pitch">{site.pitch}</p>
-        <p className="about">{site.about}</p>
+        <p className="pitch">{site.headline}</p>
+        <p className="about">{site.intro}</p>
         <div className="actions">
           <a className="btn big" href="#work">
             View my work
@@ -86,28 +84,13 @@ export default function Hero() {
             </a>
           )}
         </div>
+        <p className="open">{site.open}</p>
         <p className="quick">
           <a href={`mailto:${site.email}`}>Email</a>
           <a href={site.github}>GitHub</a>
           <a href={site.linkedin}>LinkedIn</a>
         </p>
       </div>
-
-      <a className="featured" href={`#${featured.project}`}>
-        <div className="qa">
-          {featured.examples.map(({ question, answer, source }) => (
-            <div key={question}>
-              <p>{question}</p>
-              <p className="answer">{answer}</p>
-              <small>{source}</small>
-            </div>
-          ))}
-        </div>
-        <div className="featured-foot">
-          <h2>{project?.title}</h2>
-          <p>{featured.caption}</p>
-        </div>
-      </a>
 
       <div ref={note} className="note">
         <p className="note-full">{text}</p>

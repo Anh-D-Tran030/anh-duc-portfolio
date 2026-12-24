@@ -3,8 +3,12 @@ import { resumes } from '../data/resumes'
 import { site } from '../data/site'
 import type { Section } from '../hooks/useActiveSection'
 
+/** Sections that light up another section's link. */
+const PARENT: Partial<Record<Section, Section>> = { vaylo: 'work', more: 'work', tools: 'experience' }
+
 const LINKS = [
   { id: 'work', label: 'Work' },
+  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const
@@ -15,7 +19,7 @@ export default function Header({ active }: { active: Section }) {
   const marker = useRef<HTMLSpanElement>(null)
   const [raised, setRaised] = useState(false)
   const [away, setAway] = useState(false)
-  const current = active === 'tools' ? 'experience' : active
+  const current = PARENT[active] ?? active
   const resume = resumes[0]
 
   useEffect(() => {

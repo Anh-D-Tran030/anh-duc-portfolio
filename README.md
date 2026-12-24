@@ -1,8 +1,8 @@
 # Anh Duc Tran Portfolio
 
-Personal portfolio site for Anh Duc Tran: UTS Bachelor of Artificial Intelligence student targeting Applied AI, Machine Learning, and Backend Engineering internships in Sydney, and Co-Founder & CTO of Vaylo Technologies.
+Portfolio site of Anh Duc Tran, final-year Bachelor of Artificial Intelligence student at UTS and co-founder of Vaylo Technologies.
 
-The home page covers selected work, experience, skills and contact. Each project opens on its own page (`#operational-rag`, for example) with a step diagram of how it works.
+The home page covers featured work, Vaylo, about, more projects, experience, skills and contact. Each featured project opens as a case study on its own page (`#operational-rag`, for example).
 
 ## Stack
 
@@ -34,7 +34,7 @@ src/
   index.css      design tokens and styles
 ```
 
-Content is data-driven: edit the files in `src/data/` to update it without touching the components. A new project also needs a picture in `components/Showcase.tsx`, a phone banner in `components/Banner.tsx` and a crop in `light/crops.ts`.
+Content is data-driven: edit the files in `src/data/` to update it without touching the components. A new featured project also needs a figure in `components/Evidence.tsx`, with its numbers in `data/evidence.ts`.
 
 ## The light
 
@@ -46,4 +46,4 @@ Resume buttons (header, introduction and contact panel) render only when `src/da
 
 ## Demo videos
 
-Put the recording and a poster image in `public/demo/`, then set `demo` on the project in `src/data/projects.ts`.
+Put the recording and a poster image in `public/demo/`, then set `demo` on a section of the project in `src/data/projects.ts`.

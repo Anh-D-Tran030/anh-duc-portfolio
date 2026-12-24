@@ -1,12 +1,39 @@
 import type { CSSProperties } from 'react'
 import { projects } from '../data/projects'
-import type { Project } from '../types'
+import type { Demo, Metrics, Project } from '../types'
+import Evidence from './Evidence'
 import FlowDiagram from './FlowDiagram'
-import Showcase from './Showcase'
+
+function MetricBars({ title, items, note }: Metrics) {
+  return (
+    <div className="metrics">
+      <h3>{title}</h3>
+      {items.map(({ label, value, highlight, detail }) => (
+        <div key={label} className={highlight ? 'metric highlight' : 'metric'}>
+          <span>{label}</span>
+          <b>
+            {value.toFixed(value % 1 || items.some((item) => item.value % 1) ? 1 : 0)}%{detail && <small>{detail}</small>}
+          </b>
+          <i style={{ '--w': `${value}%` } as CSSProperties} />
+        </div>
+      ))}
+      <small>{note}</small>
+    </div>
+  )
+}
+
+function DemoVideo({ src, poster, width, height, caption }: Demo) {
+  return (
+    <figure className="demo">
+      <video src={src} poster={poster} width={width} height={height} controls muted playsInline preload="none" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
 
 export default function ProjectPage({ project }: { project: Project }) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
-  const { metrics, link, demo } = project
+  const { id, title, story, summary, facts, link, sections, standing } = project
 
   return (
     <article className="project">
@@ -16,59 +43,58 @@ export default function ProjectPage({ project }: { project: Project }) {
       <div className="project-top">
         <div>
           <h1 id="project-title" tabIndex={-1}>
-            {project.title}
+            {title}
           </h1>
-          <p className="lead">{project.summary}.</p>
+          <p className="story">{story}</p>
+          <p className="lead">{summary}</p>
         </div>
-        <Showcase id={project.id} settled transitionName="project-picture" />
+        <Evidence id={id} full transitionName="project-picture" />
       </div>
 
-      <div className="project-body">
-        <div className="prose">
-          <h2>About the project</h2>
-          <p>{project.overview}</p>
-          <h2>My work and results</h2>
-          <ul>
-            {project.points.map((point) => (
-              <li key={point}>{point}</li>
+      <dl className="facts">
+        {facts.map(({ label, value }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Code</dt>
+          <dd>
+            <a href={link.href}>{link.label}</a>
+          </dd>
+        </div>
+      </dl>
+
+      {sections.map(({ title: heading, text, flow, metrics, demo }) => (
+        <section key={heading} className="split">
+          <h2>{heading}</h2>
+          <div className="prose">
+            {metrics && <MetricBars {...metrics} />}
+            {text.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
-          </ul>
-        </div>
-        <aside>
-          <div>
-            <h2>Context</h2>
-            <p>{project.context}</p>
           </div>
-          {metrics && (
-            <div className="metrics">
-              <h2>{metrics.title}</h2>
-              {metrics.items.map(({ label, value, highlight }) => (
-                <div key={label} className={highlight ? 'metric highlight' : 'metric'}>
-                  <span>{label}</span>
-                  <b>{value}%</b>
-                  <i style={{ '--w': `${value}%` } as CSSProperties} />
-                </div>
-              ))}
-              <small>{metrics.note}</small>
+          {flow && <FlowDiagram flow={flow} />}
+          {demo && <DemoVideo {...demo} />}
+        </section>
+      ))}
+
+      <section className="standing">
+        <h2>Where it stands</h2>
+        <div className="thirds">
+          {standing.map(({ title: heading, items }) => (
+            <div key={heading}>
+              <h3>{heading}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
-          )}
-          <div>
-            <h2>Built with</h2>
-            <p>{project.stack.join(', ')}</p>
-          </div>
-          {link && <a href={link.href}>{link.label}</a>}
-        </aside>
-      </div>
-
-      {demo && (
-        <figure className="demo">
-          <h2>Demo</h2>
-          <video src={demo.src} poster={demo.poster} controls playsInline preload="none" />
-          <figcaption>{demo.caption}</figcaption>
-        </figure>
-      )}
-
-      <FlowDiagram flow={project.flow} />
+          ))}
+        </div>
+      </section>
 
       <a className="next" href={`#${next.id}`}>
         <span>Next project</span>

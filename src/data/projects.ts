@@ -1,181 +1,256 @@
-import type { Project } from '../types'
+import type { Project, SideProject } from '../types'
 
 const GITHUB = 'https://github.com/Anh-D-Tran030/'
 
 export const projects: Project[] = [
   {
-    id: 'vaylo',
-    title: 'Vaylo',
-    summary: 'An AI assistant for construction teams that checks permissions before it searches',
-    context: 'Co-founder and CTO, team of four',
-    overview:
-      'Vaylo is a construction management platform for document control, site operations and cost planning. Its AI assistant answers questions from project documents.',
-    points: [
-      'Led the technical architecture for a four-person team.',
-      'Co-designed an assistant that confirms project access and document eligibility before any search.',
-      'Built in a citation check before every answer and an audit log of each request.',
-      'Prototyped a workflow that flags costs more than 15% off forecast for human review.',
-      'The deployed demo runs end to end, and the access and citation controls have been tested manually.',
-    ],
-    stack: ['Next.js', 'Node.js', 'Supabase', 'FastAPI'],
-    flow: {
-      title: 'How the assistant handles a question',
-      steps: ['Question', 'Project access', 'Document eligibility', 'Search', 'Citation check', 'Answer and audit log'],
-      gate: 1,
-      pass: {
-        action: 'Project member',
-        outcome: 'Access confirmed. The assistant searches, checks its citations and responds.',
-      },
-      stop: {
-        action: 'No project access',
-        outcome: 'Access denied. The request stops before any document is searched.',
-      },
-    },
-  },
-  {
     id: 'operational-rag',
     title: 'Operational RAG',
-    summary: 'Cited answers from documents and SQL data, and a clear refusal when evidence is missing',
-    context: 'Personal project',
-    overview:
-      'Operational RAG answers operational questions from procedures, compliance documents and structured records. The public version runs on sample data from a fictional venue.',
-    points: [
-      'Combined keyword and vector search with a reranker, and added text-to-SQL for structured records.',
-      'Built an evidence check that declines to answer when the sources do not support a response.',
-      'Redacted personal details from questions and answers.',
-      'Wrote a 30-question evaluation set with seven deliberately unanswerable questions.',
-      'Chose a router that sent all 23 answerable questions to the right source, against 21 for a cheaper model.',
-      'End-to-end evaluation of retrieval and faithfulness is ongoing.',
+    story: 'Testing the test',
+    summary:
+      'It answers questions that need a written procedure and a number from a database. I planned to release it once its average score was high enough, until I saw what that average left out.',
+    facts: [
+      { label: 'Context', value: 'Personal project, using synthetic data for one fictional venue' },
+      { label: 'Status', value: 'In progress' },
+      { label: 'Built with', value: 'Python, FastAPI, Qdrant, BM25, FlashRank, SQLAlchemy, RAGAS' },
     ],
-    stack: ['FastAPI', 'Qdrant', 'BM25', 'FlashRank', 'SQLAlchemy', 'RAGAS', 'Presidio', 'Prometheus'],
     link: { label: 'Code on GitHub', href: `${GITHUB}rag-operational` },
-    flow: {
-      title: 'How a question is answered',
-      steps: ['Question', 'Choose documents or SQL', 'Retrieve and rerank', 'Evidence check', 'Cited answer'],
-      gate: 3,
-      pass: {
-        action: 'Supported question',
-        outcome: 'The evidence supports the answer, so it is returned with its source.',
+    sections: [
+      {
+        title: 'The problem',
+        text: [
+          'A venue supervisor might ask how soon an incident has to be logged, and how many were logged on Friday. The first answer is in a written procedure. The second is in a database.',
+          'Operational RAG searches the documents, writes a read-only SQL query for the number, and checks that the evidence supports its draft. If the evidence isn’t there, it should refuse to answer.',
+        ],
       },
-      stop: {
-        action: 'Unsupported question',
-        outcome: 'No supporting evidence was found, so the system declines to answer.',
+      {
+        title: 'The first plan',
+        text: [
+          'I planned to call it ready once its average evaluation scores passed a threshold. While I was working towards that, a review of my new SQL evaluator found that it accepted some incorrect queries.',
+          'I tightened the check that compares each query with its question. After two rounds of review, incorrect queries were still getting through. I left both changes out and looked at the evaluation itself.',
+        ],
       },
-    },
-  },
-  {
-    id: 'uniform',
-    title: 'UniForm',
-    summary: 'Scanned forms matched to a template and converted into structured data',
-    context: 'UTS, team of three',
-    overview:
-      'UniForm recognises a scanned form, extracts its fields and stores them as structured records. It was shown at the UTS AI Showcase.',
-    points: [
-      'Developed the key-value extraction pipeline with OCR and GeoLayoutLM, including preprocessing, training and evaluation.',
-      'Built template matching as a retrieval problem, with a projection head trained on degraded versions of each form.',
-      'Benchmarked template matching against BM25 and LayoutLMv3 baselines.',
-      'Fine-tuned LayoutLMv3 on 1,026 forms as a comparison for extraction, weighting the classes against an 89% majority class.',
-      'Served the models through FastAPI, with PostgreSQL and MinIO for data and document storage.',
+      {
+        title: 'What the average left out',
+        text: [
+          'When the system refused a question before writing an answer, there was nothing to score, so that question was missing from the average. I built a test case to see how far this could go. Of 23 questions with known answers, one was answered and 22 were refused. It passed.',
+          'There was a second problem. When the model that checks answers returned an empty reply, the system recorded a rejection, just as if the model had said no. A fault looked like a decision.',
+          'I now start with a different question: how badly could a system behave and still achieve this score?',
+        ],
+        flow: {
+          title: 'How a question reaches the average',
+          steps: ['Question', 'Find evidence', 'Write an answer', 'Score the answer', 'Average'],
+          gate: 2,
+          pass: { action: 'Answered', outcome: 'The answer is scored and counts towards the average.' },
+          stop: {
+            action: 'Refused',
+            outcome: 'There is no answer to score, so the average never includes this question.',
+          },
+        },
+      },
     ],
-    stack: ['PyTorch', 'GeoLayoutLM', 'LayoutLMv3', 'FastAPI', 'PostgreSQL', 'MinIO'],
-    metrics: {
-      title: 'Comparison models, span F1',
-      items: [
-        { label: 'LayoutLMv3', value: 81.04, highlight: true },
-        { label: 'LayoutLMv2, team baseline', value: 77.21 },
-      ],
-      note: 'GeoLayoutLM is not part of this comparison. Measured on a 113-document FUNSD+ split that was also used to select checkpoints.',
-    },
-    link: { label: 'Code on GitHub', href: `${GITHUB}UniForm` },
-    flow: {
-      title: 'How a form is processed',
-      steps: ['Scanned form', 'Template matching', 'OCR alignment', 'Key-value extraction', 'Structured record'],
-      pass: { action: 'Process a form', outcome: 'The fields are ready for another system to use.' },
-    },
+    standing: [
+      {
+        title: 'Done',
+        items: [
+          'Document search, read-only SQL and answers with citations.',
+          'An audit of the evaluation, with a test that reproduces the missing refusals.',
+        ],
+      },
+      {
+        title: 'In progress',
+        items: [
+          'A fix that fails a run when too few questions are answered. It works locally and still needs review.',
+        ],
+      },
+      {
+        title: 'Still to do',
+        items: [
+          'Meet the release criteria. The system doesn’t meet them yet.',
+          'Publish the audit. The public repository has an earlier version of the system.',
+        ],
+      },
+    ],
   },
   {
     id: 'drone-navigation',
     title: 'Drone Navigation',
-    summary: 'Autonomous flight from depth images, trained with reinforcement learning',
-    context: 'UTS, team of three',
-    overview:
-      'A drone that navigates obstacle courses from depth images and its own state, trained in simulation with reinforcement learning.',
-    points: [
-      'Trained the Soft Actor-Critic policies on courses at three difficulty levels.',
-      'Found that longer training did not mean a better policy: Medium success fell from 90% at 300,000 transitions to 46% at 500,000.',
-      'Selected checkpoints on success rate, collision rate and return instead of training time.',
-      'Confirmed the selected checkpoints in separate 100-episode simulation tests.',
-      'Ran the tests on a real drone.',
+    story: 'More training made it worse',
+    summary:
+      'A simulated drone learns to fly around an obstacle using depth images. The version that trained longest crashed far more often than an earlier one.',
+    facts: [
+      { label: 'Context', value: 'UTS reinforcement learning project, team of three' },
+      {
+        label: 'My part',
+        value: 'Training, evaluating and selecting the Soft Actor-Critic (SAC) policies in simulation',
+      },
+      { label: 'Status', value: 'Complete' },
+      { label: 'Built with', value: 'PyTorch, Stable-Baselines3, Gymnasium, PyBullet' },
     ],
-    stack: ['PyTorch', 'Stable-Baselines3', 'Soft Actor-Critic'],
-    metrics: {
-      title: 'Success rate in simulation',
-      items: [
-        { label: 'Easy', value: 100, highlight: true },
-        { label: 'Medium', value: 93, highlight: true },
-        { label: 'Hard', value: 94, highlight: true },
-      ],
-      note: '100 episodes per course.',
-    },
-    link: { label: 'Team repository', href: 'https://github.com/Quang0309/AutoPilotDrone' },
-    flow: {
-      title: 'How a checkpoint is selected',
-      steps: ['Depth image and state', 'Policy', 'Checkpoint', 'Evaluation', 'Selected model'],
-      gate: 3,
-      pass: { action: '300k transitions', outcome: '90% success on Medium. The checkpoint is a candidate.' },
-      stop: { action: '500k transitions', outcome: '46% success on Medium. The checkpoint is rejected.' },
-    },
+    link: { label: 'Team repository on GitHub', href: 'https://github.com/Quang0309/AutoPilotDrone' },
+    sections: [
+      {
+        title: 'The problem',
+        text: [
+          'The drone gets a small depth image and readings of its own motion. It has to reach a target without hitting anything.',
+          'I trained it in three stages. Easy is open flight, Medium adds an obstacle near the direct path, and Hard puts the drone in a two-metre cage and varies the obstacle’s position more. Each stage started from the policy selected in the one before.',
+        ],
+      },
+      {
+        title: 'More training made it worse',
+        text: [
+          'On Medium, I saved a checkpoint every 50,000 steps and tested each one on the same 50 episodes. Success reached 90% at 300,000 steps. By 500,000 steps it had fallen to 46%, and 42% of flights ended in a collision.',
+          'So I selected checkpoints by success and collision rate, not by how long they had trained.',
+        ],
+      },
+      {
+        title: 'A good score that didn’t hold',
+        text: [
+          'An earlier Medium run had also reached 90% on those 50 episodes. On 100 new ones, the same checkpoint managed 82% with 16% collisions, over my 10% limit. I trained again with a different random seed, and that run’s best checkpoint held up.',
+        ],
+        flow: {
+          title: 'How a policy moves to the next stage',
+          steps: ['Train', 'Test checkpoints', 'Pick the best', 'Test on 100 new episodes', 'Next stage'],
+          gate: 3,
+          pass: { action: 'Second run', outcome: '93% success and 5% collisions. It moves on to Hard.' },
+          stop: { action: 'First run', outcome: '82% success and 16% collisions. It fails the check.' },
+        },
+      },
+      {
+        title: 'Results in simulation',
+        text: [
+          'The team also flew a real Tello drone. That flight used a policy that a teammate trained with a different method, PPO, and deployed. My SAC policies were tested only in simulation.',
+        ],
+        metrics: {
+          title: 'Success on 100 new episodes per stage',
+          items: [
+            { label: 'Easy', value: 100, highlight: true, detail: 'no collisions' },
+            { label: 'Medium', value: 93, highlight: true, detail: '5% collisions' },
+            { label: 'Hard', value: 94, highlight: true, detail: '6% collisions' },
+          ],
+          note: 'The rest of the Medium failures left the flight area.',
+        },
+        demo: {
+          src: '/demo/drone-hard.mp4',
+          poster: '/demo/drone-hard.jpg',
+          width: 1400,
+          height: 600,
+          caption:
+            'One successful flight on Hard, at half speed. The top view and the depth image the policy receives are on the right.',
+        },
+      },
+    ],
+    standing: [
+      {
+        title: 'Done',
+        items: ['Selected policies for all three stages, each tested on 100 new episodes.'],
+      },
+      {
+        title: 'Limits',
+        items: [
+          'Results changed between training runs. Medium was trained twice, and Easy and Hard once each.',
+          'Simulation results don’t show how these policies would fly on a real drone.',
+        ],
+      },
+      {
+        title: 'What I’d try next',
+        items: ['Repeat every stage with several random seeds, then test on a real drone.'],
+      },
+    ],
+  },
+  {
+    id: 'uniform',
+    title: 'UniForm',
+    story: 'Reading forms when most words don’t matter',
+    summary:
+      'It turns scanned forms into structured records. I worked on finding each field and its value, in data where 89% of the tokens belong to neither.',
+    facts: [
+      { label: 'Context', value: 'UTS project, team of three, shown at the UTS AI Showcase' },
+      {
+        label: 'My part',
+        value: 'Key-value extraction: data preparation, fine-tuning LayoutLMv3, experiments and evaluation',
+      },
+      { label: 'Status', value: 'Complete' },
+      { label: 'Built with', value: 'PyTorch, Hugging Face Transformers, LayoutLMv3, FastAPI' },
+    ],
+    link: { label: 'Code on GitHub', href: `${GITHUB}UniForm` },
+    sections: [
+      {
+        title: 'The problem',
+        text: [
+          'People read a form by where things sit on the page. A name is a name because it’s next to the word “Name”. Software has to learn that from the words and their positions.',
+          'UniForm matches a scan to a known template and then extracts its fields. I worked on the extraction. Template matching was built by the rest of the team.',
+        ],
+        flow: {
+          title: 'How a form becomes a record',
+          steps: ['Scanned form', 'Match the template', 'Read the words', 'Label fields and values', 'Structured record'],
+          pass: { action: 'Follow a form', outcome: 'The fields are ready for other software to use.' },
+        },
+      },
+      {
+        title: 'Most of the words don’t matter',
+        text: [
+          'I prepared 1,026 training forms by lining up the words from OCR with the labelled fields. Once the forms were ready, 89% of the tokens belonged to no field. A model could ignore every field and still get 89% of the tokens right.',
+          'I gave the rare classes more weight in training. I also scored the model with F1 on whole fields and values, so ignoring them would score zero.',
+        ],
+      },
+      {
+        title: 'Results',
+        text: [
+          'LayoutLMv3 scored higher than the team’s LayoutLMv2 baseline. The two runs also used different labels and training settings, so the model may not explain the whole gap.',
+        ],
+        metrics: {
+          title: 'F1 on whole fields and values',
+          items: [
+            { label: 'LayoutLMv3, my model', value: 81.0, highlight: true },
+            { label: 'LayoutLMv2, team baseline', value: 77.2 },
+          ],
+          note: 'Measured on 113 FUNSD+ forms. I also used them to choose the checkpoint, so expect a lower score on new forms.',
+        },
+      },
+    ],
+    standing: [
+      {
+        title: 'Done',
+        items: ['Data preparation, fine-tuning and evaluation of the extraction model.'],
+      },
+      {
+        title: 'Limits',
+        items: [
+          'Long values are often cut short.',
+          'If OCR misreads a word, the mistake carries through to the record.',
+          'The training forms are scans from the 1980s and 1990s, so modern forms may be harder.',
+        ],
+      },
+      {
+        title: 'What I’d try next',
+        items: [
+          'Keep a separate set of forms that is never used to choose a checkpoint.',
+          'Try GeoLayoutLM, which I’ve looked into but haven’t trained.',
+        ],
+      },
+    ],
+  },
+]
+
+export const sideProjects: SideProject[] = [
+  {
+    id: 'mlops-loop',
+    title: 'MLOps Loop',
+    summary:
+      'A sales forecasting model taken past the notebook, with an API, drift checks, a model registry and automated tests. When the data shifts, a new model is trained, but a person decides whether to release it.',
+    status:
+      'I’ve run the full loop, from retraining to an approved release. It uses public Kaggle data and simulated drift, and the scheduled retraining job currently needs fixing.',
+    stack: 'LightGBM, FastAPI, MLflow, Evidently, Prometheus, Docker, GitHub Actions',
+    link: { label: 'Code on GitHub', href: `${GITHUB}MLOps-Loop-Portfolio` },
   },
   {
     id: 'job-agent',
     title: 'Job Agent',
-    summary: 'A job application pipeline that keeps a person in charge of every submission',
-    context: 'Personal project, in development',
-    overview:
-      'Job Agent searches several job boards, removes duplicates, scores each role against a profile and drafts tailored documents. It is still in development.',
-    points: [
-      'Built a rule-based verifier that rejects skills and figures that are not in the profile.',
-      'Restores the original wording when a second attempt also fails the check.',
-      'Holds every application for human review, with automatic submission off by default.',
-      'Wrote form handlers for SEEK, Greenhouse, Lever and Workday.',
-    ],
-    stack: ['Python', 'Playwright', 'SQLite', 'Streamlit', 'Docker', 'pytest'],
+    summary:
+      'Finds roles and drafts applications. A rule-based check rejects skills and numbers that aren’t in my profile, and every application waits for my review by default.',
+    status: 'In development.',
+    stack: 'Python, Playwright, SQLite, Streamlit',
     link: { label: 'Code on GitHub', href: `${GITHUB}Job-agent-plan` },
-    flow: {
-      title: 'How an application is prepared',
-      steps: ['Find roles', 'Remove duplicates', 'Draft documents', 'Verify claims', 'Human review', 'Submit'],
-      gate: 3,
-      pass: {
-        action: 'Claims match the profile',
-        outcome: 'The draft passes and waits for human review before it can be submitted.',
-      },
-      stop: {
-        action: 'Unsupported claim',
-        outcome: 'The claim is not in the profile, so it is rejected and the original wording is restored.',
-      },
-    },
-  },
-  {
-    id: 'mlops-loop',
-    title: 'MLOps Loop',
-    summary: 'Forecast serving, drift monitoring and a release gate in one deployable stack',
-    context: 'Personal project',
-    overview:
-      'MLOps Loop takes a retail sales forecasting model from training to a monitored, tested service. It uses a public Kaggle dataset.',
-    points: [
-      'Served a LightGBM model through a typed FastAPI service with validated inputs.',
-      'Measured data drift against the training data with Evidently, and displayed it with Prometheus and Grafana.',
-      'Added a GitHub Actions gate that scores a fixed set of AI-generated answers and stops the release below 0.7.',
-      'Packaged the services to start together with Docker Compose.',
-    ],
-    stack: ['LightGBM', 'FastAPI', 'Evidently', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions'],
-    link: { label: 'Code on GitHub', href: `${GITHUB}MLOps-Loop-Portfolio` },
-    flow: {
-      title: 'How a release is approved',
-      steps: ['Push', 'Lint', 'Tests', 'Quality score', 'Publish image'],
-      gate: 3,
-      pass: { action: 'Score 0.7 or higher', outcome: 'All checks pass. A tagged release can publish its image.' },
-      stop: { action: 'Score below 0.7', outcome: 'The quality gate fails and nothing is published.' },
-    },
   },
 ]

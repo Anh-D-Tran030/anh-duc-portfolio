@@ -1,29 +1,50 @@
 export const site = {
   name: 'Anh Duc Tran',
-  role: 'Applied AI, machine learning and backend',
-  pitch: 'I build AI systems that cite their sources and decline to answer when the evidence isn’t there.',
-  about:
-    'Final-year Bachelor of Artificial Intelligence student at UTS, and co-founder and CTO of Vaylo Technologies.',
-  availability: 'I’m looking for an applied AI, machine learning or backend internship in Sydney.',
+  role: 'AI and machine learning, Sydney',
+  headline: 'I build machine learning systems, and I like finding out why they fail.',
+  intro:
+    'I’m a final-year AI student at UTS and a co-founder of Vaylo. I like working on the whole system: understanding the problem, preparing the data, training and testing a model, then putting it into software and keeping it running.',
+  open: 'Open to internships now, and to graduate roles after June 2027.',
+  availability:
+    'I’m available for internships now. I can work full-time over the current university break and part-time from February 2027. I graduate in June 2027, and I’m open to graduate and full-time engineering roles after that.',
   email: 'trananhduc10022007@gmail.com',
   github: 'https://github.com/Anh-D-Tran030',
   linkedin: 'https://www.linkedin.com/in/anh-tran-39b484305/',
 }
 
-/** Two items from the project’s own evaluation set, with their expected answers. */
-export const featured = {
-  project: 'operational-rag',
-  caption: 'Expected answers from its 30-question evaluation set',
-  examples: [
+export const about = [
+  'I’ve liked puzzle games, and working out how technology works, since I was a kid. I chose AI for the same reason. I wanted to understand how it learns, what it can help people do, and where it goes wrong. I use AI, but I don’t want it to do my thinking for me.',
+  'What I enjoy in machine learning is the full path, from understanding a problem and its data to getting a model into software that people can use and maintain. When a model works or fails, I want to know why.',
+  'Longer term, I’m interested in reinforcement learning and agents that learn by interacting with their environment. I’d also like to explore quantum computing one day.',
+  'Away from the keyboard, I’m learning bass guitar, working out, and playing badminton and basketball. I like meeting people who are better than me at something and hearing how they think. I also enjoy helping people who want to learn.',
+]
+
+export const vaylo = {
+  title: 'Building Vaylo',
+  intro:
+    'Vaylo Technologies is a startup making construction management software. I’m a co-founder and its CTO, in a team of four. We have a working demo.',
+  parts: [
     {
-      question: 'What is the licensed patron capacity?',
-      answer: '450 patrons.',
-      source: 'Source: compliance document, section 1',
+      title: 'What I’m responsible for',
+      items: [
+        'A backend that works reliably.',
+        'The database: its design, how it behaves and the integrity of its data.',
+        'Security and access control, including row-level security in the database.',
+      ],
     },
     {
-      question: 'What does it cost to book a function room?',
-      answer: 'Not available in the documents.',
-      source: 'No supporting source, so no answer is given',
+      title: 'What I do hands-on',
+      items: [
+        'Build and fix backend and database features.',
+        'Get the frontend, backend and database working together.',
+        'Check that people can see and change only what their permissions allow.',
+      ],
+    },
+    {
+      title: 'What we share',
+      items: [
+        'The four of us build the product together. My co-founders’ work is a large part of what you’d see in it.',
+      ],
     },
   ],
-} as const
+}

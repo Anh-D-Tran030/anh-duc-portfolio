@@ -109,7 +109,7 @@ export default function FlowDiagram({ flow }: { flow: Flow }) {
   return (
     <figure className="flow">
       <figcaption>
-        <h2>{flow.title}</h2>
+        <h3>{flow.title}</h3>
         <div className="choices">
           {choices.map((choice) => (
             <button

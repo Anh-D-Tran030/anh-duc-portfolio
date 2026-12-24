@@ -1,22 +1,25 @@
 import { projects } from '../data/projects'
 import type { ProjectId } from '../types'
-import Showcase from './Showcase'
+import Evidence from './Evidence'
 
 export default function Work({ travelling }: { travelling: ProjectId | null }) {
   return (
     <section id="work">
       <div className="section-head">
-        <h2>Selected work</h2>
-        <p>Open a project to see how it works, what I contributed and how it was evaluated.</p>
+        <h2>Featured work</h2>
+        <p>Three projects in document and data search, reinforcement learning, and document AI.</p>
       </div>
-      <ul className="cards">
-        {projects.map(({ id, title, summary, context }) => (
+      <ul className="features">
+        {projects.map(({ id, title, story, summary }) => (
           <li key={id}>
-            <a className="card" href={`#${id}`} data-project={id}>
-              <Showcase id={id} banner transitionName={travelling === id ? 'project-picture' : undefined} />
-              <h3>{title}</h3>
-              <span className="summary">{summary}</span>
-              <small>{context}</small>
+            <a className="feature" href={`#${id}`} data-project={id}>
+              <Evidence id={id} transitionName={travelling === id ? 'project-picture' : undefined} />
+              <div>
+                <h3>{title}</h3>
+                <p className="story">{story}</p>
+                <p className="summary">{summary}</p>
+                <span className="more">Read the case study</span>
+              </div>
             </a>
           </li>
         ))}
