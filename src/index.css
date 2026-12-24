@@ -103,7 +103,7 @@ small { font-size: 14px; }
 /* Header ----------------------------------------------------------------- */
 
 .page-top { position: absolute; top: 0; height: 24px; width: 1px; }
-header { position: sticky; top: 12px; z-index: 5; margin-top: 12px; }
+header { position: sticky; top: 12px; z-index: 5; margin-top: 12px; view-transition-name: site-header; }
 header::before {
   content: '';
   position: absolute;
@@ -375,7 +375,7 @@ html:not(.lit) .field { background: radial-gradient(closest-side at 62% 44%, col
 .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
 .back:hover { color: var(--ink); }
 .project-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px clamp(32px, 5vw, 72px); align-items: center; margin-top: 20px; }
-.project h1 { width: fit-content; margin-bottom: 18px; font-size: clamp(42px, 5.4vw, 72px); outline-offset: 8px; view-transition-name: project-title; }
+.project h1 { width: fit-content; margin-bottom: 18px; font-size: clamp(42px, 5.4vw, 72px); outline-offset: 8px; }
 .lead { max-width: 20em; color: var(--body); font-size: clamp(20px, 2vw, 24px); line-height: 1.38; }
 .project .showcase { height: clamp(300px, 31vw, 390px); }
 
@@ -433,13 +433,12 @@ aside > a { justify-self: start; }
 @keyframes leave { to { opacity: 0; } }
 @keyframes arrive { from { opacity: 0; } }
 
-/* The picture and title travel between a card and its page. The rest cross-fades. */
-::view-transition-group(project-title), ::view-transition-group(project-picture) { animation-duration: var(--view); animation-timing-function: var(--move); }
-::view-transition-old(project-title) { display: none; }
-::view-transition-new(project-title) { animation: none; }
+/* The picture travels between a card and its page. The old page leaves before the new one
+   arrives, so their text never overlaps. */
+::view-transition-group(project-picture) { animation-duration: var(--view); animation-timing-function: var(--move); }
 ::view-transition-old(project-picture), ::view-transition-new(project-picture) { height: 100%; object-fit: cover; }
-::view-transition-old(root) { animation: leave var(--press) linear both; }
-::view-transition-new(root) { animation: arrive var(--view) 60ms var(--out) both; }
+::view-transition-old(root) { animation: leave 90ms linear both; }
+::view-transition-new(root) { animation: arrive var(--view) 80ms var(--out) both; }
 
 /* Smaller screens -------------------------------------------------------- */
 
@@ -452,6 +451,9 @@ aside > a { justify-self: start; }
   nav a[data-section='experience']:not(.btn) { display: none; }
   nav a:not(.btn) { padding: 9px 8px; }
   nav .btn { margin-left: 6px; }
+
+  /* In one column the picture would travel across the text, so pages only cross-fade. */
+  .showcase { view-transition-name: none !important; }
 
   #hero, .section-head, .cards, .tools, .log li, .project-top, .project-body { grid-template-columns: minmax(0, 1fr); }
   #hero { gap: 128px 0; min-height: 0; padding-top: 32px; }
@@ -487,6 +489,12 @@ aside > a { justify-self: start; }
   .section-head { margin-bottom: 24px; }
   .section-head p { display: none; }
 
+  html { scroll-padding-top: 64px; }
+  header { top: 0; margin-top: 0; transition: transform var(--ui) var(--out); }
+  header::before { width: 100%; border-radius: 0; box-shadow: 0 1px 0 var(--line); }
+  header[data-away]:not(:focus-within) { transform: translateY(-101%); }
+  nav { height: 48px; }
+  .marker { top: 8px; height: 32px; }
   header .btn { display: none; }
   nav a[data-section='contact']:not(.btn) { display: inline-flex; margin-right: -8px; }
 

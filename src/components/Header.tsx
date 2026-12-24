@@ -14,6 +14,7 @@ export default function Header({ active }: { active: Section }) {
   const nav = useRef<HTMLElement>(null)
   const marker = useRef<HTMLSpanElement>(null)
   const [raised, setRaised] = useState(false)
+  const [away, setAway] = useState(false)
   const current = active === 'tools' ? 'experience' : active
   const resume = resumes[0]
 
@@ -22,6 +23,19 @@ export default function Header({ active }: { active: Section }) {
     const observer = new IntersectionObserver(([entry]) => setRaised(!entry.isIntersecting))
     observer.observe(top.current)
     return () => observer.disconnect()
+  }, [])
+
+  // On phones the header leaves while reading down and returns on the way up.
+  useEffect(() => {
+    let last = scrollY
+    const onScroll = () => {
+      const moved = scrollY - last
+      if (scrollY > 80 && Math.abs(moved) < 8) return
+      last = scrollY
+      setAway(scrollY > 80 && moved > 0)
+    }
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
   }, [])
 
   // One marker slides to the section being read. It is 100px wide and scaled to fit.
@@ -45,7 +59,7 @@ export default function Header({ active }: { active: Section }) {
   return (
     <>
       <div ref={top} className="page-top" />
-      <header className={raised ? 'raised' : undefined}>
+      <header className={raised ? 'raised' : undefined} data-away={away || undefined}>
         <nav ref={nav} className="wrap" aria-label="Main">
           <span ref={marker} className="marker" />
           <a className="me" href="#home">

@@ -10,13 +10,13 @@ const cardFor = (id: ProjectId) =>
   document.querySelector<HTMLElement>(`[data-project="${id}"]`)
 
 /**
- * Hash routing between the home page and the project pages. The picture and title of a
- * project travel between its card and its page with the View Transitions API. Keyboard
+ * Hash routing between the home page and the project pages. The picture of a project
+ * travels between its card and its page with the View Transitions API. Keyboard
  * navigation and reduced motion switch pages at once.
  */
 export function useProjectRoute() {
   const [open, setOpen] = useState(projectInHash)
-  /** The card that shares its picture and title with a project page, during a transition. */
+  /** The card that shares its picture with a project page, during a transition. */
   const [travelling, setTravelling] = useState<ProjectId | null>(null)
   const homeScroll = useRef(0)
 
