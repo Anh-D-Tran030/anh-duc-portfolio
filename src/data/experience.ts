@@ -12,6 +12,7 @@ export const experiences: Experience[] = [
       'Building a construction SaaS platform for document control, site operations, and cost planning.',
       'Built an agent that flags cost items more than 15% off forecast for human review.',
       'Deployed the MVP with React, Node.js, and Supabase, including role-based workspaces.',
+      'Currently learning n8n to explore agentic workflow automation for Vaylo.',
     ],
     tags: ['React', 'Node.js', 'Supabase', 'AI APIs', 'System Architecture'],
   },

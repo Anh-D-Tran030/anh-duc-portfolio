@@ -1,6 +1,6 @@
 # Anh Duc Tran Portfolio
 
-Personal portfolio site for Anh Duc Tran: UTS Bachelor of Artificial Intelligence student targeting AI/ML Engineering and Software/Backend Engineering internships, and Co-Founder & CTO of Vaylo Technologies.
+Personal portfolio site for Anh Duc Tran: UTS Bachelor of Artificial Intelligence student targeting Applied AI, Machine Learning, and Backend Engineering internships in Sydney, and Co-Founder & CTO of Vaylo Technologies.
 
 Live sections: Hero, Projects, Skills, Experience, Contact.
 

@@ -100,9 +100,9 @@ function FeaturedCard({ project }: { project: Project }) {
       {/* Top accent line */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-0">
+      <div className={`grid grid-cols-1 gap-0 ${project.metric ? 'lg:grid-cols-[1fr_220px]' : ''}`}>
         {/* Left: content */}
-        <div className="flex flex-col p-6 sm:px-10 sm:py-9 max-w-[720px]">
+        <div className="flex flex-col p-6 sm:px-10 sm:py-9 max-w-[760px]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] text-orange-800 bg-orange-50 px-2.5 py-1 rounded-md font-medium">
               Featured
@@ -175,6 +175,15 @@ function ProjectCard({ project }: { project: Project }) {
       <p className="font-sans font-medium text-ink-muted" style={{ fontSize: '16px', lineHeight: '1.55', maxWidth: '55ch' }}>
         {project.description}
       </p>
+
+      {project.metric && (
+        <p className="font-sans text-ink-muted mt-4" style={{ fontSize: '15px' }}>
+          <span className="font-display font-extrabold text-accent text-[22px] mr-2">
+            {project.metric.value}
+          </span>
+          {project.metric.label}
+        </p>
+      )}
 
       <ProjectSections sections={project.sections} />
 

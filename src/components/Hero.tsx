@@ -72,7 +72,7 @@ export default function Hero() {
               variants={fadeUp}
               className="font-display font-semibold text-accent text-[21px] sm:text-[24px] leading-snug tracking-[-0.01em]"
             >
-              AI/ML & Backend Engineering
+              Applied AI, Machine Learning & Backend
             </motion.p>
 
             {/* Bio */}
@@ -80,9 +80,10 @@ export default function Hero() {
               variants={fadeUp}
               className="font-sans font-medium text-ink-muted leading-[1.65] text-[17px] max-w-[540px]"
             >
-              AI student at UTS and Co-Founder & CTO of Vaylo Technologies. I build applied AI
-              systems end to end—from retrieval and model serving to the APIs and monitoring
-              that keep them reliable.
+              Bachelor of Artificial Intelligence student at UTS (expected June 2027) and
+              Co-Founder & CTO of Vaylo Technologies. I build applied AI systems end to
+              end—from retrieval and model serving to the APIs and monitoring that keep them
+              reliable.
             </motion.p>
 
             {/* CTAs */}
@@ -102,7 +103,7 @@ export default function Hero() {
                   className="inline-flex items-center gap-2 px-7 py-4 rounded-full border border-ink text-ink font-sans font-medium text-base hover:bg-surface2 transition-colors duration-200"
                 >
                   <Download size={16} aria-hidden="true" />
-                  {resume.label} ({resume.format})
+                  {resume.label}
                 </a>
               ))}
               <a
@@ -150,7 +151,7 @@ export default function Hero() {
                   <span className="w-2 h-2 rounded-full bg-emerald-500 block" />
                   <span className="absolute inset-0 rounded-full bg-emerald-500 motion-safe:animate-ping opacity-60" />
                 </span>
-                <span className="truncate">Open to internships · Nov 2026</span>
+                <span className="truncate">Open from November 2026</span>
               </div>
               <span className="text-accent font-medium flex-shrink-0">UTS · AI</span>
               <div className="flex items-center gap-1 flex-shrink-0">
@@ -172,7 +173,7 @@ export default function Hero() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 block" />
             <span className="absolute inset-0 rounded-full bg-emerald-500 motion-safe:animate-ping opacity-60" />
           </span>
-          <span>Open to internships · Nov 2026 · Sydney, NSW</span>
+          <span>Open from November 2026 · Sydney, NSW</span>
         </motion.div>
       </div>
     </section>

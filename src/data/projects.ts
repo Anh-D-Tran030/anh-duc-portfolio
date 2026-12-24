@@ -2,51 +2,12 @@ import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
-    id: 'mlops-loop',
-    title: 'mlops-loop',
-    description:
-      'A production-minded retail forecasting system with model serving, drift monitoring, and evaluation gates in CI.',
-    tags: [
-      'LightGBM',
-      'FastAPI',
-      'Pydantic v2',
-      'Evidently AI',
-      'Prometheus',
-      'Grafana',
-      'DeBERTa NLI',
-      'RAGAS',
-      'Docker',
-      'GitHub Actions',
-      'GHCR',
-    ],
-    featured: true,
-    metric: { value: '<5%', label: 'MAPE across 50 stores' },
-    sections: [
-      {
-        label: 'What I built',
-        detail:
-          'Trained LightGBM on 500K+ retail records and served it with FastAPI. Evidently, Prometheus, and Grafana track drift; GitHub Actions blocks releases that fail RAG quality checks.',
-      },
-      {
-        label: 'Key decisions',
-        detail:
-          'LightGBM beat the LSTM on training time with no accuracy loss. PSI made drift alerts easier to interpret and defend than KL divergence.',
-      },
-      {
-        label: 'Result',
-        detail:
-          'Under 5% MAPE across 50 stores. One command starts the stack; CI tests and publishes versioned images to GHCR.',
-      },
-    ],
-    status: { label: 'Working demo', tone: 'done' },
-    links: { github: 'https://github.com/Anh-D-Tran030/MLOps-Loop-Portfolio' },
-  },
-  {
     id: 'constructiq',
     title: 'ConstructIQ',
     description:
       'Cited question answering across both documents and structured records.',
     tags: ['FastAPI', 'Qdrant', 'BM25', 'RRF', 'FlashRank', 'Text-to-SQL'],
+    featured: true,
     sections: [
       {
         label: 'What I built',
@@ -86,10 +47,10 @@ export const projects: Project[] = [
       {
         label: 'Status',
         detail:
-          'Submitted with reproducible training and benchmark scripts in the repository.',
+          'Shown at the UTS AI Showcase. Submitted with reproducible training and benchmark scripts in the repository.',
       },
     ],
-    status: { label: 'Team project', tone: 'done' },
+    status: { label: 'Team project · UTS AI Showcase', tone: 'done' },
     links: { github: 'https://github.com/Anh-D-Tran030/UniForm' },
   },
   {
@@ -117,6 +78,45 @@ export const projects: Project[] = [
     ],
     status: { label: 'In development', tone: 'ongoing' },
     links: {},
+  },
+  {
+    id: 'mlops-loop',
+    title: 'mlops-loop',
+    description:
+      'A production-minded retail forecasting system with model serving, drift monitoring, and evaluation gates in CI.',
+    tags: [
+      'LightGBM',
+      'FastAPI',
+      'Pydantic v2',
+      'Evidently AI',
+      'Prometheus',
+      'Grafana',
+      'DeBERTa NLI',
+      'RAGAS',
+      'Docker',
+      'GitHub Actions',
+      'GHCR',
+    ],
+    metric: { value: '<5%', label: 'MAPE across 50 stores' },
+    sections: [
+      {
+        label: 'What I built',
+        detail:
+          'Trained LightGBM on 500K+ retail records and served it with FastAPI. Evidently, Prometheus, and Grafana track drift; GitHub Actions blocks releases that fail RAG quality checks.',
+      },
+      {
+        label: 'Key decisions',
+        detail:
+          'LightGBM beat the LSTM on training time with no accuracy loss. PSI made drift alerts easier to interpret and defend than KL divergence.',
+      },
+      {
+        label: 'Result',
+        detail:
+          'Under 5% MAPE across 50 stores. One command starts the stack; CI tests and publishes versioned images to GHCR.',
+      },
+    ],
+    status: { label: 'Working demo', tone: 'done' },
+    links: { github: 'https://github.com/Anh-D-Tran030/MLOps-Loop-Portfolio' },
   },
 ]
 

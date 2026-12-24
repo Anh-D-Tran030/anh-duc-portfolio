@@ -4,7 +4,7 @@ export const skillGroups: SkillGroup[] = [
   {
     emoji: '🔍',
     title: 'Applied AI & Retrieval',
-    chips: ['RAG pipelines', 'Qdrant', 'Hybrid search (BM25, RRF)', 'FlashRank', 'Text-to-SQL', 'RAGAS', 'DeBERTa NLI'],
+    chips: ['RAG pipelines', 'Qdrant', 'Hybrid search (BM25, RRF)', 'FlashRank', 'Text-to-SQL', 'RAGAS', 'DeBERTa NLI', 'n8n (currently learning)'],
   },
   {
     emoji: '🧠',
