@@ -7,11 +7,15 @@ export type Section = (typeof SECTIONS)[number]
 export function useActiveSection() {
   const [active, setActive] = useState<Section>('hero')
   useEffect(() => {
+    const crossing = new Set<string>()
     const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id as Section)
-        }),
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) =>
+          isIntersecting ? crossing.add(target.id) : crossing.delete(target.id),
+        )
+        const section = SECTIONS.find((id) => crossing.has(id))
+        if (section) setActive(section)
+      },
       { rootMargin: '-45% 0px -54%' },
     )
     SECTIONS.forEach((id) => {
