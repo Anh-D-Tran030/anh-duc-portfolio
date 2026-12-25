@@ -83,7 +83,7 @@ export const projects: Project[] = [
       {
         label: 'Status',
         detail:
-          'Submitted with reproducible training and benchmark scripts in the repository.',
+          'Presented at the 2026 UTS AI Showcase. Training and benchmark scripts are available in the repository.',
       },
     ],
     status: { label: 'Team project', tone: 'done' },
