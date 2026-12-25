@@ -165,7 +165,10 @@ export const projects: Project[] = [
     summary:
       'It turns scanned forms into structured records. I worked on finding each field and its value, using training data where 89% of the tokens had no field label.',
     facts: [
-      { label: 'Context', value: 'UTS project, team of three' },
+      {
+        label: 'Context',
+        value: 'UTS project, team of three. Listed in the 2026 UTS AI Showcase as a LayoutLMv3 project.',
+      },
       {
         label: 'My part',
         value: 'Key-value extraction: data preparation, fine-tuning LayoutLMv3, experiments and evaluation',
@@ -262,6 +265,6 @@ export const sideProjects: SideProject[] = [
       'Finds roles and drafts applications. A rule-based check rejects unlisted skills and some kinds of invented numbers, and every application waits for my review by default.',
     status: 'In development.',
     stack: 'Python, Playwright, SQLite, Streamlit',
-    link: { label: 'Code on GitHub', href: `${GITHUB}Job-agent-plan` },
+    link: { label: 'Code on GitHub', href: `${GITHUB}Job-Agent` },
   },
 ]
