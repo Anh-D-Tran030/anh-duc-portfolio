@@ -116,7 +116,7 @@ export const projects: Project[] = [
       },
     ],
     status: { label: 'In development', tone: 'ongoing' },
-    links: {},
+    links: { github: 'https://github.com/Anh-D-Tran030/Job-Agent' },
   },
 ]
 
