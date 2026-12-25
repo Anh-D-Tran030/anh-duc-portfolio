@@ -318,6 +318,10 @@ html:not(.lit) .contact-box { background: linear-gradient(100deg, color-mix(in s
 .more-list h3 { font-size: 22px; }
 .more-list p { max-width: 40em; color: var(--body); }
 .more-list .quiet { margin-top: 8px; color: var(--soft); font-size: 15px; }
+.more-list dl { display: grid; gap: 10px; max-width: 40em; margin: 16px 0; }
+.more-list dl div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 0 16px; }
+.more-list dt { font-weight: 540; }
+.more-list dd { color: var(--body); }
 .more-list a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; }
 
 /* Experience, skills, contact -------------------------------------------- */
@@ -503,6 +507,7 @@ html:not(.lit) .contact-box { background: linear-gradient(100deg, color-mix(in s
   .prose { font-size: 16px; }
   .prose > * + p { margin-top: 12px; }
   .more-list li { padding: 22px 0; }
+  .more-list dl div { grid-template-columns: minmax(0, 1fr); }
   .skills, .skills tbody, .skills tr, .skills :is(th, td) { display: block; }
   .skills thead { display: none; }
   .skills tr { padding: 14px 0; border-top: 1px solid var(--line); }

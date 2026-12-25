@@ -43,7 +43,8 @@ export const vaylo = {
     {
       title: 'What we share',
       items: [
-        'The four of us build the product together. My co-founders’ work is a large part of what you’d see in it.',
+        'The four of us build the product together, and I co-lead its architecture.',
+        'My co-founders’ work is a large part of what you’d see in it.',
       ],
     },
   ],

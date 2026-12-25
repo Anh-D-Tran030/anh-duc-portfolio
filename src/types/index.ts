@@ -64,6 +64,8 @@ export interface SideProject {
   title: string
   summary: string
   status: string
+  /** What works, what doesn't and what comes next. */
+  notes?: { title: string; text: string }[]
   stack: string
   link: Link
 }

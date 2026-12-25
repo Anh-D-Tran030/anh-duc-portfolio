@@ -117,25 +117,27 @@ function Checkpoints({ interactive }: { interactive: boolean }) {
 
 /** The chart's numbers for screen readers. */
 const CheckpointTable = () => (
-  <table className="unseen">
-    <caption>Medium checkpoints</caption>
-    <thead>
-      <tr>
-        <th scope="col">Training steps</th>
-        <th scope="col">Success</th>
-        <th scope="col">Collision</th>
-      </tr>
-    </thead>
-    <tbody>
-      {checkpoints.map((c) => (
-        <tr key={c.steps}>
-          <th scope="row">{steps(c.steps)}</th>
-          <td>{c.success}%</td>
-          <td>{c.collision}%</td>
+  <div className="unseen">
+    <table>
+      <caption>Medium checkpoints</caption>
+      <thead>
+        <tr>
+          <th scope="col">Training steps</th>
+          <th scope="col">Success</th>
+          <th scope="col">Collision</th>
         </tr>
-      ))}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        {checkpoints.map((c) => (
+          <tr key={c.steps}>
+            <th scope="row">{steps(c.steps)}</th>
+            <td>{c.success}%</td>
+            <td>{c.collision}%</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 )
 
 /** Marks in reading order, with each field name followed by its value. */

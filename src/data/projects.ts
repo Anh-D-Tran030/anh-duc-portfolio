@@ -87,7 +87,7 @@ export const projects: Project[] = [
       { label: 'Status', value: 'Complete' },
       { label: 'Built with', value: 'PyTorch, Stable-Baselines3, Gymnasium, PyBullet' },
     ],
-    link: { label: 'Team repository on GitHub', href: 'https://github.com/Quang0309/AutoPilotDrone' },
+    link: { label: 'My SAC work in the team repository', href: 'https://github.com/Quang0309/AutoPilotDrone/tree/quangn/reward_modify_test/sac_submission' },
     sections: [
       {
         title: 'The problem',
@@ -165,7 +165,7 @@ export const projects: Project[] = [
     summary:
       'It turns scanned forms into structured records. I worked on finding each field and its value, using training data where 89% of the tokens had no field label.',
     facts: [
-      { label: 'Context', value: 'UTS project, team of three, shown at the UTS AI Showcase' },
+      { label: 'Context', value: 'UTS project, team of three' },
       {
         label: 'My part',
         value: 'Key-value extraction: data preparation, fine-tuning LayoutLMv3, experiments and evaluation',
@@ -179,7 +179,7 @@ export const projects: Project[] = [
         title: 'The problem',
         text: [
           'People read a form by where things sit on the page. A name is a name because it’s next to the word “Name”. Software has to learn that from the words and their positions.',
-          'UniForm matches a scan to a known template and then extracts its fields. I worked on the extraction. Template matching was built by the rest of the team. The finished app uses a GeoLayoutLM model for extraction, and my LayoutLMv3 service is included as an alternative.',
+          'UniForm matches a scan to a known template and then extracts its fields. I fine-tuned and evaluated LayoutLMv3 for the extraction step. My teammates built the template matching and the GeoLayoutLM model that the finished app uses for extraction. My LayoutLMv3 service is included as an alternative.',
         ],
         flow: {
           title: 'How a form becomes a record',
@@ -240,8 +240,18 @@ export const sideProjects: SideProject[] = [
     title: 'MLOps Loop',
     summary:
       'A sales forecasting model taken past the notebook, with an API, drift checks, a model registry and automated tests. When a drift check crosses its threshold, a new model is trained, but a person decides whether to release it.',
-    status:
-      'I’ve run the full loop on public Kaggle data, from retraining to an approved release. It isn’t finished: the drift check raises false alarms because its reference data doesn’t match, and the scheduled job is currently off.',
+    status: 'Demo on public Kaggle data, not used in production.',
+    notes: [
+      {
+        title: 'Works now',
+        text: 'Forecast API, model registry and a release step that needs my approval. I’ve run the full loop from retraining to a released image.',
+      },
+      {
+        title: 'Known limits',
+        text: 'The drift check raises false alarms because its reference data doesn’t match. Scheduled retraining is off.',
+      },
+      { title: 'Next', text: 'Rebuild the reference data, then fix the retraining job.' },
+    ],
     stack: 'LightGBM, FastAPI, MLflow, Evidently, Prometheus, Docker, GitHub Actions',
     link: { label: 'Code on GitHub', href: `${GITHUB}MLOps-Loop-Portfolio` },
   },

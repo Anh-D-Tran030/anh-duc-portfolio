@@ -50,7 +50,10 @@ export function useProjectRoute() {
       const swap = () => {
         flushSync(() => setOpen(next))
         if (next) scrollTo({ top: 0, behavior: 'instant' })
-        else showSection(previous)
+        else {
+          showSection(previous)
+          history.scrollRestoration = 'auto'
+        }
       }
       const moveFocus = () => {
         if (next) document.getElementById('project-title')?.focus({ preventScroll: true })
@@ -87,8 +90,12 @@ export function useProjectRoute() {
   }, [])
 
   const rememberScroll = (event: MouseEvent) => {
-    openedCard.current = (event.target as Element).closest<HTMLElement>('[data-project]')?.dataset.project
+    const target = event.target as Element
+    openedCard.current = target.closest<HTMLElement>('[data-project]')?.dataset.project
     homeScroll.current = scrollY
+    // This hook restores the position after a project page. Firefox would otherwise add its own.
+    const hash = target.closest('a')?.hash
+    if (projects.some((project) => `#${project.id}` === hash)) history.scrollRestoration = 'manual'
   }
 
   return { open, travelling, rememberScroll }
