@@ -100,7 +100,7 @@ function FeaturedCard({ project }: { project: Project }) {
       {/* Top accent line */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_220px] gap-0">
+      <div className={project.metric ? 'grid grid-cols-1 lg:grid-cols-[1fr_220px]' : undefined}>
         {/* Left: content */}
         <div className="flex flex-col p-6 sm:px-10 sm:py-9 max-w-[720px]">
           <div className="flex flex-wrap items-center gap-2">

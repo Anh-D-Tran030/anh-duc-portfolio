@@ -3,39 +3,36 @@ import type { Project } from '../types'
 export const projects: Project[] = [
   {
     id: 'mlops-loop',
-    title: 'mlops-loop',
+    title: 'MLOps Loop',
     description:
-      'A production-minded retail forecasting system with model serving, drift monitoring, and evaluation gates in CI.',
+      'A retail forecasting demo that serves a LightGBM model, tracks drift, and uses a manual approval step for model releases.',
     tags: [
       'LightGBM',
       'FastAPI',
-      'Pydantic v2',
+      'MLflow',
       'Evidently AI',
       'Prometheus',
       'Grafana',
-      'DeBERTa NLI',
-      'RAGAS',
       'Docker',
       'GitHub Actions',
       'GHCR',
     ],
     featured: true,
-    metric: { value: '<5%', label: 'MAPE across 50 stores' },
     sections: [
       {
         label: 'What I built',
         detail:
-          'Trained LightGBM on 500K+ retail records and served it with FastAPI. Evidently, Prometheus, and Grafana track drift; GitHub Actions blocks releases that fail RAG quality checks.',
+          'Trained on public Kaggle sales data with a chronological split, tracked runs in MLflow, and served forecasts through FastAPI with Prometheus metrics and a Grafana dashboard.',
       },
       {
-        label: 'Key decisions',
+        label: 'Release workflow',
         detail:
-          'LightGBM beat the LSTM on training time with no accuracy loss. PSI made drift alerts easier to interpret and defend than KL divergence.',
+          'A drift check can trigger training and register a candidate in MLflow Staging. Manual approval promotes the candidate and tags an image release.',
       },
       {
-        label: 'Result',
+        label: 'Current limits',
         detail:
-          'Under 5% MAPE across 50 stores. One command starts the stack; CI tests and publishes versioned images to GHCR.',
+          'The drift reference needs rebuilding, scheduled retraining is disabled, and the LLM evaluation gate uses a fixed set of 15 examples.',
       },
     ],
     status: { label: 'Working demo', tone: 'done' },
